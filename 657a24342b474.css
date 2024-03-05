@@ -97,6 +97,10 @@ a[href="https://my.sonatype.com"]:before {
   max-width: var(--nx-width-content);
 } */
 
+.abstract {
+    display: none;
+}
+
 .site-content main {
   background-color: var(--nx-swatch-indigo-99);
   display: grid;
