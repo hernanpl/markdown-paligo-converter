@@ -28,3 +28,31 @@ function scrollSidebar() {
 function isOutsideView(parent, child, tolerance) {
     return (Math.abs(child.offset().top - parent.offset().top) + tolerance) > parent.height()
 }
+
+// https://docs.paligo.net/en/style-portal-page.html#add-external-link-as-category-panel
+$(document).ready(function(){
+    // Panel position
+    // var position = 0;
+    // Icon/image url
+    var cloneIcon = "";
+    // Link url
+    var cloneLink = "https://open-docs.neuvector.com/";
+    // Title text
+    var cloneTitle = "Sonatype Container";
+
+    // var $original = $('.portal-single-publication').eq(position);
+    var $original = $('.portal-single-publication').last();
+    var $clone = $original.clone();
+
+    $clone.children('a').first().attr('href', cloneLink);
+    $clone.find('.cat-panel').first()
+        .removeClass()
+        .addClass('fa cat-panel')
+        .closest('a')
+        .prepend("<img src='" + cloneIcon + "'></img>")
+        .find('.publication-icon')
+        .remove();
+
+    $clone.find('h3').text(cloneTitle);
+    $original.after($clone);
+});
