@@ -48,7 +48,7 @@ $(document).ready(function(){
         .removeClass()
         .addClass('fa cat-panel')
         .closest('a')
-        .prepend('<img style="padding-bottom:16px;height:64px;" src="' + cloneIcon + '"></img>')
+        .prepend('<img style="margin-bottom:16px;height:64px;" src="' + cloneIcon + '"></img>')
         .find('.publication-icon')
         .remove();
 
