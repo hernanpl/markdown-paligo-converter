@@ -566,6 +566,10 @@ li.next a.next:active {
   background-color: transparent;
 }
 
+.portal-single-publication img {
+  height: 64px;
+}
+
 .cat-panel-1 {
   content: url('../en/image/uuid-1f7e8b9a-b2c3-0606-2bd2-d4a93a590e82.png');
   height: 64px;
