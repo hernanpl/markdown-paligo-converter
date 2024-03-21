@@ -1,7 +1,7 @@
 $(document).ready(function () {
     setWelcomeText();
     $(document).ajaxComplete(function () {
-    setWelcomeText();
+        setWelcomeText();
     });
 });
 
@@ -13,14 +13,10 @@ function setWelcomeText(){
 }
 var welcomeTextDict = { "en" : "Welcome to Sonatype Help"};
 
-$(document).ready( () => {
-    scrollSidebar();
-});
-
-function scrollSidebar() {
+$(document).ready(function () => {
     var item = $('.nav-site-sidebar .active');
     item[0].scrollIntoView();
-}
+});
 
 $(document).ready(function(){
     var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
