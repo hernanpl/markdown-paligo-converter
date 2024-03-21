@@ -18,28 +18,15 @@ $(document).ready( () => {
 });
 
 function scrollSidebar() {
-    var sidebar = $('.nav-site-sidebar');
     var item = $('.nav-site-sidebar .active');
-    if (isOutsideView(sidebar, item, 300)) {
-        item[0].scrollIntoView();
-    }
+    item[0].scrollIntoView();
 }
 
-function isOutsideView(parent, child, tolerance) {
-    return (Math.abs(child.offset().top - parent.offset().top) + tolerance) > parent.height()
-}
-
-// https://docs.paligo.net/en/style-portal-page.html#add-external-link-as-category-panel
 $(document).ready(function(){
-    // Panel position
-    // var position = 0;
     var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
-    // Link url
     var cloneLink = "https://open-docs.neuvector.com/";
-    // Title text
     var cloneTitle = "Sonatype Container";
 
-    // var $original = $('.portal-single-publication').eq(position);
     var $original = $('.portal-single-publication').last();
     var $clone = $original.clone();
 
