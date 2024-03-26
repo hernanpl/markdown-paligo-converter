@@ -109,7 +109,7 @@ a[href="https://my.sonatype.com"]:before {
     "content related"
     "search related"
     "feedback feedback";
-  grid-template-columns: 1fr max(215px);
+  grid-template-columns: 1fr max(240px);
   padding-left: var(--nx-spacing-6x);
   padding-bottom: var(--nx-spacing-6x);
   width: 100%;
@@ -466,6 +466,12 @@ h5, .h5 {
 .portal-header::after {
   background-size: unset !important; /* Important here and below because it's styled in the <head> - argh */
   background-position: top !important;
+}
+
+.portal-header .search-page-link {
+    margin-top: 0px;
+    font-size: 1.4em;
+    font-weight: 800;
 }
 
 .search-page .portal-header {
