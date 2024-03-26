@@ -1,4 +1,4 @@
-$(document).ready(function () {
+$(document).ready(function (){
     setWelcomeText();
     $(document).ajaxComplete(function () {
         setWelcomeText();
@@ -13,7 +13,7 @@ function setWelcomeText(){
     }
 }
 
-$(document).ready(function () => {
+$(document).ready(function (){
     var item = $('.nav-site-sidebar .active');
     item[0].scrollIntoView();
 });
@@ -81,10 +81,16 @@ function addSearch() {
 
         templates: {
             suggestion: function (suggestion) {
+                var products = suggestion.products
+                if (products.length !== 0) {
+                    products = products[0]
+                } else { 
+                    products = 'Help Site'
+                }
                 var html = '<a href="' + up + suggestion.url + 
                     '"><div class="aa-search-title" data-toggle="tooltip" title="' + 
                     suggestion.breadcrumbs + '">' + suggestion.title + 
-                    '</div><div class="aa-search-body">' + suggestion.body + '</div></a>';
+                    '</div><div class="aa-search-body">' + products + '<br />' + suggestion.body + '</div></a>';
                 return html;
             }
         }
