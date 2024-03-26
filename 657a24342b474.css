@@ -121,7 +121,7 @@ a[href="https://my.sonatype.com"]:before {
   margin: 0;
   padding: var(--nx-spacing-6x);
   width: 100%;
-  max-width: 850px;
+  max-width: 900px;
 }
 
 .page-toc .section-nav-container {
@@ -195,6 +195,10 @@ ul li ul li.opened li .topic-link.section.original-topic {
   font-weight: 500;
 }
 
+label {
+    font-weight: 600;
+}
+
 /* Related topics */
 .footer-content {
   grid-area: related;
@@ -215,6 +219,11 @@ ul li ul li.opened li .topic-link.section.original-topic {
 
 .toolbar.top-nav-on {
   display: none;
+}
+
+.topic-content .breadcrumb {
+    font-size: 12px;
+    color: #333;
 }
 
 .search-field::placeholder {
@@ -254,26 +263,27 @@ div.feedback-panel p {
 h1, h2, h3, h4 {
   color: var(--nx-color-text-dark);
   max-width: var(--nx-width-text-wrapping)
+  font-size: var(--nx-font-size-heading-1);
 }
 
 h2 {
   font-family: var(--nx-font-family);
   font-weight: 700;
-  font-size: var(--nx-font-size-heading-1);
+  font-size: var(--nx-font-size-heading-2);
   margin-bottom: var(--nx-spacing-6x)
 }
 
 h3 {
   font-family: var(--nx-font-family);
   font-weight: 600;
-  font-size: var(--nx-font-size-heading-2);
+  font-size: var(--nx-font-size-heading-3);
   margin-bottom: var(--nx-spacing-4x)
 }
 
 h4 {
   font-family: var(--nx-font-family);
   font-weight: 700;
-  font-size: var(--nx-font-size-heading-3);
+  font-size: var(--nx-font-size-heading-4);
   margin-bottom: var(--nx-spacing-4x)
 }
 
@@ -468,6 +478,10 @@ h5, .h5 {
 
 .search-page .portal-header .portal-search {
   margin-top: var(--nx-spacing-12x);
+}
+
+.search-page .filters-panel {
+    width: 30%;
 }
 
 .navbar-brand {
@@ -1333,8 +1347,8 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
   --nx-width-content-proportion: 0.76;
   --nx-width-content: calc(100% * var(--nx-width-content-proportion));
   /* Changed to match design */
-  --nx-width-sidebar: 275px;
-  --nx-width-sidebar-max: 275px;
+  --nx-width-sidebar: 325px;
+  --nx-width-sidebar-max: 325px;
   --nx-width-scrollbar: 15px;
   --nx-width-form-element-normal: 300px;
   --nx-width-form-element-wide: 800px;
