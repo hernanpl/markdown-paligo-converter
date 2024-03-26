@@ -15,7 +15,9 @@ function setWelcomeText(){
 
 $(document).ready(function (){
     var item = $('.nav-site-sidebar .active');
-    item[0].scrollIntoView();
+    if (item.length !== 0) {
+        item[0].scrollIntoView();
+    }
 });
 
 $(document).ready(function(){
@@ -81,16 +83,20 @@ function addSearch() {
 
         templates: {
             suggestion: function (suggestion) {
-                var products = suggestion.products
+                var products = suggestion.products;
+                var body = suggestion.body;
+                var url = up + suggestion.url;
+                var title = suggestion.title;
+                var breadcrumbs = suggestion.breadcrumbs;
+                
                 if (products.length !== 0) {
                     products = products[0]
                 } else { 
                     products = 'Help Site'
                 }
-                var html = '<a href="' + up + suggestion.url + 
-                    '"><div class="aa-search-title" data-toggle="tooltip" title="' + 
-                    suggestion.breadcrumbs + '">' + suggestion.title + 
-                    '</div><div class="aa-search-body">' + products + '<br />' + suggestion.body + '</div></a>';
+                
+                var html = '<a href="' + url + '"><div class="aa-search-title" data-toggle="tooltip" title="' + breadcrumbs + 
+                    '">' + title + '</div><div class="aa-search-body">' + products + '<br />' + body + '</div></a>';
                 return html;
             }
         }
