@@ -236,6 +236,30 @@ label {
 .portal-search .search-field:not(.ais-SearchBox-input) {
   border-radius: 4px;
 }
+/*
+.aa-search-container {
+  
+}
+*/
+/*
+.aa-search-title {
+  
+}
+*/
+.aa-search-product {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+/*
+.aa-search-body {
+  
+}
+*/
+.aa-search-url {
+  font-style: italic;
+  margin-top: 5px;
+}
+
 
 div.feedback-panel {
   background-color: #ffffff;
