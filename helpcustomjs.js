@@ -96,7 +96,7 @@ function addSearch() {
                 }
                 
                 var html = '<a href="' + url + '"><div class="aa-search-title" data-toggle="tooltip" title="' + breadcrumbs + 
-                    '">' + title + '</div><div class="aa-search-body">' + products + '<br />' + body + '</div></a>';
+                    '">' + title + '</div><div class="aa-search-body">' + products + '<br />' + body + '<br />' + url + '</div></a>';
                 return html;
             }
         }
