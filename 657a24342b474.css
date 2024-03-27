@@ -1,6 +1,4 @@
 
-
-
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Open+Sans:wght@400;600;700&display=swap');
 
 /* Page Layout */
@@ -44,15 +42,6 @@
 .top-nav-menu.sm.sm-simple {
   float: right;
   margin-top: var(--nx-spacing-2x);
-}
-
-a[href="https://my.sonatype.com"]:before {
-  font-family: "FontAwesome";
-  font-weight: 400;
-  font-size: 28px;
-  content: "\f00a";
-  height: 40px;
-  width: 40px;
 }
 
 .nav-site-sidebar ul a {
@@ -228,6 +217,10 @@ label {
 
 .search-field::placeholder {
   color: #000;
+}
+
+.search-result-url, .search-result-breadcrumbs {
+    color: #666;
 }
 
 /* Search dropdown styling */
@@ -1375,7 +1368,7 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
   --nx-font-size-heading-1: 32px;
   --nx-font-size-heading-2: 22px;
   --nx-font-size-heading-3: 16px;
-  --nx-font-size-heading-4: 14px;
+  --nx-font-size-heading-4: 16px;
   --nx-font-family: Open Sans, sans-serif;
   --nx-line-height: 1.5;
   --nx-z-index-submit-mask: 10;
