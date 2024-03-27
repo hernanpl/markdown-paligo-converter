@@ -94,9 +94,13 @@ function addSearch() {
                     products = 'Help Site'
                 }
                 
-                var html = '<a href="' + up + suggestion.url + '"><div class="aa-search-title" data-toggle="tooltip" title="' + breadcrumbs + 
-                    '">' + title + '</div><div class="aa-search-body"><div class="products"><b>' + products + '</b></div><br />' + body + 
-                    '<br /><div class="url"><em>' + suggestion.url + '</em></div></div></a>';
+                var html = '<a href="' + up + suggestion.url + 
+                    '"><div class="aa-search-container" data-toggle="tooltip" title="' + breadcrumbs + 
+                    '"><div class="aa-search-title">' + title + 
+                    '</div><div class="aa-search-product">' + products + 
+                    '</div><div class="aa-search-body">' + body + 
+                    '</div><div class="aa-search-url">' + suggestion.url + 
+                    '</div></div></a>';
                 return html;
             }
         }
