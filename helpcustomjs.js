@@ -85,7 +85,6 @@ function addSearch() {
             suggestion: function (suggestion) {
                 var products = suggestion.products;
                 var body = suggestion.body;
-                var url = up + suggestion.url;
                 var title = suggestion.title;
                 var breadcrumbs = suggestion.breadcrumbs;
                 
@@ -95,8 +94,9 @@ function addSearch() {
                     products = 'Help Site'
                 }
                 
-                var html = '<a href="' + url + '"><div class="aa-search-title" data-toggle="tooltip" title="' + breadcrumbs + 
-                    '">' + title + '</div><div class="aa-search-body">' + products + '<br />' + body + '<br />' + url + '</div></a>';
+                var html = '<a href="' + up + suggestion.url + '"><div class="aa-search-title" data-toggle="tooltip" title="' + breadcrumbs + 
+                    '">' + title + '</div><div class="aa-search-body"><div class="products"><b>' + products + '</b></div><br />' + body + 
+                    '<br /><div class="url"><em>' + suggestion.url + '</em></div></div></a>';
                 return html;
             }
         }
