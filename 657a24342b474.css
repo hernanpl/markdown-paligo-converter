@@ -457,7 +457,11 @@ h5, .h5 {
 }
 
 .portal-header {
-  height: 425px;
+  height: 340px;
+}
+
+.portal-header-navbar + .inner {
+    margin-top: 30px;
 }
 
 .portal-header .portal-search button {
