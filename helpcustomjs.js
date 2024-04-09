@@ -72,9 +72,29 @@ function addSearch() {
     $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " + 
       "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " + 
       ".site-body #aa-search-input, .site-header #aa-search-input, " + 
+      ".site-body .aa-search-input, .site-header .aa-search-input").keydown(function (event) {
+        if (event.keyCode == 13) {
+            event.preventDefault();
+            event.stopPropagation();
+            const input = $(this).val();
+            const suffix = "/" + portalLanguage + "/";
+            const currentURL = window.location.href;
+            let baseUrl;
+            if (currentURL.includes(suffix)) {
+                baseUrl = currentURL.substring(0, currentURL.indexOf(suffix));
+            } else {
+                baseUrl = currentURL.substring(0, currentURL.lastIndexOf('/'));
+            }
+            window.location.href = baseUrl + "/search.html?q=" + encodeURIComponent(input);
+        }
+    });
+
+    $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " + 
+      "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " + 
+      ".site-body #aa-search-input, .site-header #aa-search-input, " + 
       ".site-body .aa-search-input, .site-header .aa-search-input").autocomplete({
         hint: false,
-        autoselect: true,
+        autoselect: false,
         minLength: instantsearch_minlength
     },[ {
         source: $.fn.autocomplete.sources.hits(index, {
