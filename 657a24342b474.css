@@ -716,7 +716,7 @@ li.next a.next:active {
 }
 
 /* Notes and Tips are equivalent to nx-alert */
-.nx-alert, .note, .tip {
+.nx-alert, .note, .tip, .warning {
   background-color: var(--nx-color-component-background);
   border: 1px solid var(--nx-color-text-stark);
   border-radius: var(--nx-border-radius);
@@ -736,7 +736,7 @@ li.next a.next:active {
   margin-right: 0
 }
 
-.note h3, .tip h3 {
+.note h3, .tip h3, .warning h3 {
   margin-left: 0;
 }
 
@@ -766,7 +766,13 @@ li.next a.next:active {
   color: var(--nx-color-alert-text)
 }
 
-.tip:before, .note:before {
+.warning {
+  border-color: var(--nx-color-alert-warning-border);
+  background-color: var(--nx-color-alert-warning-background);
+  color: var(--nx-color-alert-text)
+}
+
+.tip:before, .note:before, .warning:before {
   content: "";
 }
 
