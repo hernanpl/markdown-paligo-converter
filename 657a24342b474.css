@@ -2,6 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Open+Sans:wght@400;600;700&display=swap');
 
 /* Page Layout */
+p, pre {
+    margin: 0 0 1em;
+}
 
 .nx-body, body {
   background-color: var(--nx-color-site-background);
@@ -46,6 +49,14 @@
 
 .nav-site-sidebar ul a {
   font-size: 14px;
+}
+
+.nav-site-sidebar ul ul ul ul a {
+    padding-left: 75px
+}
+
+.nav-site-sidebar ul ul ul ul ul a {
+    padding-left: 90px
 }
 
 .publication-contents .featured-title {
@@ -279,13 +290,13 @@ div.feedback-panel p {
 
 h1, h2, h3, h4 {
   color: var(--nx-color-text-dark);
-  max-width: var(--nx-width-text-wrapping)
+  max-width: var(--nx-width-text-wrapping);
   font-size: var(--nx-font-size-heading-1);
 }
 
 h2 {
   font-family: var(--nx-font-family);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--nx-font-size-heading-2);
   margin-bottom: var(--nx-spacing-6x)
 }
@@ -299,7 +310,7 @@ h3 {
 
 h4 {
   font-family: var(--nx-font-family);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--nx-font-size-heading-4);
   margin-bottom: var(--nx-spacing-4x)
 }
@@ -691,13 +702,13 @@ li.next a.next:active {
   cursor: pointer;
   text-decoration: underline;
 }
-
+/*
 .link[target="_blank"]:after {
   font-family: "FontAwesome";
   font-weight: 400;
   content: "\f08e";
   padding: 0 var(--nx-spacing-2x);
-}
+} */
 
 .nx-text-input, .form-control.search-field {
   align-items: center;
