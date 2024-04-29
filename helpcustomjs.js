@@ -5,6 +5,15 @@ $(document).ready(function (){
     });
 });
 
+$(document).ready(function () {
+	var headings = document.querySelectorAll('h6,h7,h8,h9,h10,h11,h12');
+	headings.forEach(function (heading) {
+		var h4Element = document.createElement('h4');
+		h4Element.innerHTML = heading.innerHTML;
+		heading.parentNode.replaceChild(h4Element, heading);
+	});
+});
+
 function setWelcomeText(){
     var welcomeTextDict = { "en" : "Welcome to Sonatype Help"};
     for (var key in welcomeTextDict) {
