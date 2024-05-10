@@ -36,6 +36,13 @@ for doc in output:
 	soup = BeautifulSoup(content, 'xml')
 	depth = doc["depth"]
 	position = doc["position"]
+	crumbs = []
+	Breadcrumbs(doc['id'], crumbs)
+
+	tmp = process_taxonomies(doc['document']['taxonomies'])
+	products = tmp['Products']
+	keywords = tmp['Keywords']
+
 	pos_page = 1
 	pos_section = 1
 
@@ -44,7 +51,7 @@ for doc in output:
 
 		# need to check the section role for 'notinsearch' and skip it
 		if 'notinsearch' in data.get("role",""):
-			continue
+			break
 
 		section_id = data.get('xml:id','')
 		if pos_section == 1:
@@ -73,13 +80,6 @@ for doc in output:
 				body = para.get_text()
 				element_id = para.get("xinfo:text", 0)
 
-				crumbs = []
-				Breadcrumbs(output[100]['id'], crumbs)
-
-				tmp = process_taxonomies(doc['document']['taxonomies'])
-				products = tmp['Products']
-				keywords = tmp['Keywords']
-				
 				url = cln(resource_title) + '.html'
 				if para_title != resource_title:
 					url = url + '#' + cln(para_title)
@@ -116,3 +116,4 @@ for doc in output:
 
 with open('help_site.json', 'w') as f:
 	f.write( json.dumps(index, indent=4) )
+
