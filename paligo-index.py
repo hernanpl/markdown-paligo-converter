@@ -78,7 +78,14 @@ for doc in output:
 				# Otherwise the find all return the paras for nested elements.
 
 				body = para.get_text()
+				body = body.replace('\n', '')
+				body_char = len(body)
+				body_words = len(body.split(' '))
+				body_quality = (body_words > 7)
+
 				element_id = para.get("xinfo:text", 0)
+				if element_id == 0:
+					continue
 
 				url = cln(resource_title) + '.html'
 				if para_title != resource_title:
@@ -98,6 +105,9 @@ for doc in output:
 					"products": products,
 					"keywords": keywords,
 					"body": body,
+					"body_char": body_char,
+					"body_words": body_words,
+					"body_quality": body_quality,
 					"title_id": title_id,
 					"section_id": section_id, 
 					"title": para_title,
@@ -112,7 +122,6 @@ for doc in output:
 				pos_element += 1
 				pos_page += 1
 		pos_section += 1
-
 
 with open('help_site.json', 'w') as f:
 	f.write( json.dumps(index, indent=4) )
