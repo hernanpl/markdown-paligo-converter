@@ -46,7 +46,7 @@ div.skipnav a:focus, div.skipnav a:active, div.skipnav a:hover {
 </div>
 <header xmlns="http://www.w3.org/1999/xhtml" class="portal-header" data-portal-language="en">
     <div xmlns="" class="inner">
-        <a class="logo-link"><img class="logo" src="css/image/portal-logo.png" alt="Logo"></a>
+        <a class="logo-link" href="/index.html"><img class="logo" src="css/image/portal-logo.png" alt="Logo"></a>
         <div class="portal-search form-inline">
                 <div id="searchbox" class="ais-SearchBox"></div>
         </div>
@@ -104,7 +104,7 @@ function getQueryVariable(variable) {
 <script type="text/javascript">
 
 var search = instantsearch({
-    indexName : 'en-UUID-bc30d2ca-6080-b7fd-25c9-17397c3af23d',
+    indexName : 'help-site',
     searchClient : algoliasearch('92C8QC4EC7', '54025de2b02d06cac4882b9a13f8e95c'),
 });
 
@@ -163,10 +163,9 @@ search.addWidget(
 search.addWidget(
     instantsearch.widgets.hits({
         container: '#hits',
-        hitsPerPage: 10,
+        hitsPerPage: 20,
         templates: {
-            item: '<div class="hit">' +
-            '<div class="hit-content">' +
+            item: '<div class="hit"><div class="hit-content">' +
             '<a href="en/{{ url }}">' +
             '<h3 class="hit-title">{{ title }}</h3>' +
             '<p class="hit-body">{{{_highlightResult.body.value}}}</p>' +
