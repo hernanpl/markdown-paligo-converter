@@ -77,6 +77,7 @@ function addSearch() {
 
     var client = algoliasearch(algolia_application_id, algolia_search_only_api_key);
     var index = client.initIndex(publication_id);
+    var products = $("meta[name='Products']").attr("content");
 
     $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " + 
       "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " + 
@@ -94,7 +95,7 @@ function addSearch() {
             } else {
                 baseUrl = currentURL.substring(0, currentURL.lastIndexOf('/'));
             }
-            window.location.href = baseUrl + "/search.html?q=" + encodeURIComponent(input);
+            window.location.href = baseUrl + "/search.html?q=" + encodeURIComponent(input) + "&p=" + encodeURIComponent(products);
         }
     });
 
