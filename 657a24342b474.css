@@ -697,7 +697,7 @@ li.next a.next:active {
   }
 }
 
-.nx-text-link, .link, .featured-subtopics li a, a.more-toc {
+.nx-text-link, .xref, .link, .featured-subtopics li a, a.more-toc {
   color: var(--nx-color-link);
   cursor: pointer;
   text-decoration: underline;
