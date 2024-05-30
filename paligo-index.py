@@ -6,7 +6,7 @@ def pp(doc):
 	print( json.dumps(doc, indent=4) )
 
 def cln(name):
-	return "".join(c for c in name if c.isalpha() or c.isdigit() or c==' ').rstrip().lower().replace(' ','-')
+	return "".join([ c.lower() if c.isalnum() else "-" for c in name ])
 
 def Breadcrumbs(my_id, my_list):
 	for dd in output:
