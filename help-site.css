@@ -655,6 +655,10 @@ li.next a.next:active {
   content: url('../en/image/uuid-6ac5d867-e4aa-5c34-c3a6-54974a60cbf6.png');
 }
 
+.cat-panel-6 {
+  content: url('../en/image/uuid-92b132a3-389d-a8e0-2c9e-830ca577f1a3.png');
+}
+
 .portal-single-publication a {
   border-radius: var(--nx-border-radius);
   box-shadow: none;
