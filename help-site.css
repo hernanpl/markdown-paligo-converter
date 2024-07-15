@@ -3,7 +3,11 @@
 
 /* Page Layout */
 p, pre {
-    margin: 0 0 1em;
+  margin: 0 0 1em;
+}
+
+html {
+  font-size: 16px;
 }
 
 .nx-body, body {
