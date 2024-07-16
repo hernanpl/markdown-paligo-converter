@@ -156,6 +156,7 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-button-width", "7rem");
     scriptEle.setAttribute("data-button-image-height", "64");
     scriptEle.setAttribute("data-button-image-width", "64");
+    scriptEle.setAttribute("data-button-position-bottom", "120");
     scriptEle.setAttribute("data-project-name", "Sonatype");
     scriptEle.setAttribute("data-modal-title", "Sona - Sonatype Support AI");
     scriptEle.setAttribute("data-modal-disclaimer", "Sona is constantly learning. Mistakes can happen. Please test before you deploy.");
