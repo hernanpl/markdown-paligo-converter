@@ -101,6 +101,11 @@ html {
   max-width: var(--nx-width-content);
 } */
 
+.inlinemediaobject {
+  height: 90%;
+  vertical-align: baseline;
+}
+
 .abstract {
     display: none;
 }
