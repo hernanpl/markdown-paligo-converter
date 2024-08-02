@@ -101,8 +101,12 @@ html {
   max-width: var(--nx-width-content);
 } */
 
-.inlinemediaobject {
+.inlinemediaobject img:not([height]):not([width]) {
   height: 90%;
+  vertical-align: baseline;
+}
+
+.inlinemediaobject {
   vertical-align: baseline;
 }
 
