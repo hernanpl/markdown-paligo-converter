@@ -150,7 +150,7 @@ html {
   position: fixed;
   height: 85%;
   overflow-y: auto;
-}  
+} 
 
 .page-toc #bottom-pager {
   margin-top: var(--nx-spacing-6x);
@@ -1384,7 +1384,7 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
   .page-toc .section-nav-container {
     display: none;
   }
-
+ 
   .fixed-toolbar .site-content {
     margin: 0;
     padding: 0;
