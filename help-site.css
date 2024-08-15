@@ -677,6 +677,10 @@ li.next a.next:active {
   content: url('../en/image/uuid-92b132a3-389d-a8e0-2c9e-830ca577f1a3.png');
 }
 
+.cat-panel-7 {
+  content: url('../en/image/uuid-47fa3d29-91ac-3e6b-d9c4-54b846d0bac7.png');
+}
+
 .portal-single-publication a {
   border-radius: var(--nx-border-radius);
   box-shadow: none;
