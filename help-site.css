@@ -132,8 +132,20 @@ html {
   grid-area: content;
   margin: 0;
   padding: var(--nx-spacing-6x);
+  padding-top: 0;
   width: 100%;
   max-width: 900px;
+}
+
+.topic-content .breadcrumb-container  {
+  margin-left: 0px;
+  padding-left: 0px;
+  padding-bottom: 20px;		  
+  padding-top: 24px;
+  position: sticky;
+  top: 64px;		
+  z-index: 100;
+  background: #FBFCFE;
 }
 
 .page-toc .section-nav-container {
@@ -240,8 +252,16 @@ label {
 }
 
 .topic-content .breadcrumb {
-    font-size: 12px;
-    color: #333;
+  font-size: 14px;
+}
+
+.breadcrumb-link {
+  color: #0459C8;
+}
+
+.breadcrumb-node {
+  color: #0D0D0D;
+  Font-weight: 600;
 }
 
 .search-field::placeholder {
