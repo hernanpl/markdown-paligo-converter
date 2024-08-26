@@ -198,6 +198,18 @@ search.addWidget(
     })
 );
 
+//Handle enter click on filter checkboxes when focussed
+window.onkeydown = function(e) {
+    if (e.keyCode == 13) {
+        if (e.target.className === 'ais-RefinementList-checkbox') {
+            e.target.click();
+            //refocus on checkbox after click. We have to set the timeout + access the checkbox in this specific way or the focus won't work
+            const index=  Array.from(document.getElementsByClassName('ais-RefinementList-checkbox')).findIndex((el) => el.value === e.target.value);
+            setTimeout(() => document.getElementsByClassName('ais-RefinementList-checkbox')[index].focus(), 100);
+        }   
+    }
+}
+
 search.start();                                 
 </script>
 </body>
