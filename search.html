@@ -16,37 +16,57 @@
 
 <body class="theme1 search-page">
 <style xmlns="http://www.w3.org/1999/xhtml" type="text/css">
-div.skipnav {
+   div.skipnav {}
 
-}
-div.skipnav a {
-    position: fixed;
-    left: -10000px;
-    top: 1.5em;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-}
-div.skipnav a:focus, div.skipnav a:active, div.skipnav a:hover {
-    background: white;
-    color: black;
-    box-shadow: 5px 5px 5px 0px rgba(0,0,0,0.5);
-    position: fixed;
-    left: 2em;
-    top: 1.5em;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    text-decoration: underline;
-    z-index: 99999; /* has to be higher than the side panel */
-}
+    .fixed-header { 
+        position: absolute;
+        width: 100%;
+        height: 64px;
+        background: white;
+        top: 0;
+        display:flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0px 32px;
+        border-bottom: 1px solid #B6BCE2;
+        z-index: 1;
+    }
+
+    .inner {
+        padding-top: 40px;
+    }
+    
+    div.skipnav a {
+        position: fixed;
+        left: -10000px;
+        top: 1.5em;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    div.skipnav a:focus, div.skipnav a:active, div.skipnav a:hover {
+        background: white;
+        color: black;
+        box-shadow: 5px 5px 5px 0px rgba(0,0,0,0.5);
+        position: fixed;
+        left: 2em;
+        top: 1.5em;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        text-decoration: underline;
+        z-index: 99999; /* has to be higher than the side panel */
+    }
 </style>
 <div xmlns="http://www.w3.org/1999/xhtml" class="skipnav">
 	<a href="#content-wrapper">Skip to main content</a>
 </div>
+<div class = 'fixed-header'>
+    <a class="logo-link"><img class="logo" src="css/image/portal-logo.png" alt="Logo"/></a>
+    <a class="my-sonatype-link show-on-tablet" href = "https://my.sonatype.com"><img class="logo" src="en/image/uuid-edcdb8d2-67c9-0d02-e329-d42f6c41e6f1.png" alt="Logo"/></a>
+  </div>
 <header xmlns="http://www.w3.org/1999/xhtml" class="portal-header" data-portal-language="en">
     <div xmlns="" class="inner">
-        <a class="logo-link" href="/index.html"><img class="logo" src="css/image/portal-logo.png" alt="Logo"></a>
         <div class="portal-search form-inline">
                 <div id="searchbox" class="ais-SearchBox"></div>
         </div>
