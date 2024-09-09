@@ -3,6 +3,7 @@ $(document).ready(function (){
     $(document).ajaxComplete(function () {
         setWelcomeText();
     });
+    addMySonatypeLink();
 });
 
 $(document).ready(function () {
@@ -20,6 +21,11 @@ function setWelcomeText(){
         var element = $("header.portal-header[data-portal-language=" + key +"] h1");
         element.text(welcomeTextDict[key])
     }
+}
+
+function addMySonatypeLink(){
+    var mySonatypeLink = '<a class="my-sonatype-link" tabindex="0" href = "https://my.sonatype.com"><img src="https://help.sonatype.com/en/image/uuid-edcdb8d2-67c9-0d02-e329-d42f6c41e6f1.png" alt="My Sonatype Platform Portal Link"/></a>';
+    $('.navbar-header').append(mySonatypeLink);
 }
 
 $(document).ready(function (){
