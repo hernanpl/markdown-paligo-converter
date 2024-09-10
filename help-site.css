@@ -406,6 +406,11 @@ h5, .h5 {
   text-transform: none;
 }
 
+h2.title, h3.title, h4.title {
+margin-top: -60px;
+padding-top: 70px;
+}
+
 .nx-p {
   margin: var(--nx-spacing-4x) 0 var(--nx-spacing-6x) 0;
   max-width: var(--nx-width-text-wrapping)
