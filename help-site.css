@@ -1248,6 +1248,13 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
   width: auto;
 }
 
+/* ASK SONA STYLES */
+
+#kapa-widget-container {
+	position: absolute;
+	top: calc(100vh - 130px);
+}
+
 /* RESPONSIVE STYLES */
 
 @media (min-width: 1200px) {
