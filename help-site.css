@@ -12,7 +12,6 @@ html {
 }
 
 .nx-body, body {
-  background-color: var(--nx-color-site-background);
   color: var(--nx-color-text);
   font-family: var(--nx-font-family);
   font-weight: normal;
