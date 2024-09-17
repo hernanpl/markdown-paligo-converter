@@ -1,5 +1,3 @@
-
-
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Open+Sans:wght@400;600;700&display=swap');
 
 /* Page Layout */
@@ -1235,11 +1233,13 @@ ul.itemizedlist.format-list .listitem p {
   column-gap: var(--nx-spacing-6x);
   margin: 0;
   padding: var(--nx-spacing-4x);
+  align-items: center;
 }
 
 ul.itemizedlist.format-list .listitem .inlinemediaobject {
   display: block;
   height: unset;
+  text-align: center;
 }
 
 ul.itemizedlist.format-list .listitem .inlinemediaobject img {
