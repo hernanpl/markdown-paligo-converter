@@ -160,7 +160,6 @@ html {
 }
 
 .site-content main {
-  background-color: var(--nx-swatch-indigo-99);
   display: grid;
   column-gap: var(--nx-spacing-6x);
   grid-template-areas:
@@ -489,10 +488,6 @@ padding-top: 70px;
   .nx-html--enable-color-schemes:not(.nx-html--light-mode) :root, :root.nx-html--enable-color-schemes:not(.nx-html--light-mode) {
     color-scheme: dark
   }
-}
-
-.portal-body, .content-container {
-  background-color: var(--nx-swatch-indigo-99);
 }
 
 .nx-html--enable-color-schemes.nx-html--dark-mode .nx-product__logo-image--dark, .nx-product__logo-image--dark.nx-html--enable-color-schemes.nx-html--dark-mode {
@@ -1359,7 +1354,6 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
   }
 
   .site-content main {
-    background-color: var(--nx-swatch-indigo-99);
     display: grid;
     column-gap: var(--nx-spacing-6x);
     grid-template-areas:
