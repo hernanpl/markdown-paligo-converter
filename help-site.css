@@ -254,19 +254,19 @@ html {
   margin: var(--nx-spacing-2x) 0;
 }
 
-.topic-link.section.original-topic {
+.topic-link {
   font-weight: 700;
 }
 
-ul li ul .topic-link.section.original-topic {
+ul li ul .topic-link {
   font-weight: 500;
 }
 
-ul li ul li.opened .topic-link.section.original-topic {
+ul li ul li.opened .topic-link {
   font-weight: 700;
 }
 
-ul li ul li.opened li .topic-link.section.original-topic {
+ul li ul li.opened li .topic-link {
   font-weight: 500;
 }
 
