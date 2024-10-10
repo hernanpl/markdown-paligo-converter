@@ -14,22 +14,27 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    
     - name: Set up Python 3.10
-      uses: actions/setup-python@v3
+      uses: actions/setup-python@v5
       with:
-        python-version: "3.10"
+        python-version: "3.12"
+        
     - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests
+
+    - name: Run script
       env: # Or as an environment variable
         ALGOLIA_TOKEN: ${{ secrets.ALGOLIA_TOKEN }}
         ALGOLIA_USER: ${{ secrets.ALGOLIA_USER }}
         PALIGO_TOKEN: ${{ secrets.PALIGO_TOKEN }}
         PALIGO_USER: ${{ secrets.PALIGO_USER }}
-      run: |
-        python -m pip install --upgrade pip
-        pip install requests
-        python3 test.py
+      run: python3 test.py
 
-    - uses: actions/upload-artifact@v4
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
       with:
         name: my-artifact
         path: output-test.json
