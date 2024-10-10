@@ -23,20 +23,27 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install requests
+        pip install requests algoliasearch
 
-    - name: Run script
+    - name: Run search script
+      env: # Or as an environment variable
+        PALIGO_TOKEN: ${{ secrets.PALIGO_TOKEN }}
+        PALIGO_USER: ${{ secrets.PALIGO_USER }}
+      run: python3 paligo-search.py
+
+    - name: Run index script
+      run: python3 paligo-index.py
+
+    - name: Run Algolia script
       env: # Or as an environment variable
         ALGOLIA_TOKEN: ${{ secrets.ALGOLIA_TOKEN }}
         ALGOLIA_USER: ${{ secrets.ALGOLIA_USER }}
-        PALIGO_TOKEN: ${{ secrets.PALIGO_TOKEN }}
-        PALIGO_USER: ${{ secrets.PALIGO_USER }}
-      run: python3 test.py
+      run: python3 algolia.py 
 
     - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
-        name: api-output
-        path: output.json
+        name: output
+        path: ./
         retention-days: 1
         overwrite: true
