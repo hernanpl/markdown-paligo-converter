@@ -61,7 +61,5 @@ while True:
 with open('output.json', 'w') as f:
 	f.write( json.dumps(pages) )
 
-# so how long did this take?
-end = time.time()
 total_time = end - start
 print("\n"+ str(total_time))
