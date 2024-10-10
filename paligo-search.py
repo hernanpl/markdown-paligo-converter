@@ -1,13 +1,6 @@
 import requests
 import json
-import time
-
-# tracking how long the script takes to run
-start = time.time()
-
-# for debugging output
-def pp(doc):
-	print( json.dumps(doc, indent=4) )
+import os
 
 def post_url(url, inputBody):
 	response = p_session.post(url, json=inputBody)
@@ -29,8 +22,12 @@ def post_url(url, inputBody):
 
 	return response
 
+# Get the value of an environment variable
+PALIGO_TOKEN = os.environ.get('PALIGO_TOKEN')
+PALIGO_USER = os.environ.get('PALIGO_USER')
+
 p_session = requests.Session()
-p_session.auth = requests.auth.HTTPBasicAuth("ctolo@sonatype.com", 'DBF9DFC3ABB8B804463E2D1D9512C77119B077DC')
+p_session.auth = requests.auth.HTTPBasicAuth(PALIGO_USER, PALIGO_TOKEN)
 p_url = "https://sonatype.paligoapp.com/api/v2"
 
 pages = [] # to hold results in memory before dumping them into a file
