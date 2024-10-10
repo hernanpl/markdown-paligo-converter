@@ -8,5 +8,5 @@ response = p_session.get(p_url)
 print( response )
 
 with open('output-test.json', 'w') as f:
-	f.write( json.dumps(response) )
+	f.write( response )
   
