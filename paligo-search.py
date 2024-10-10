@@ -61,5 +61,3 @@ while True:
 with open('output.json', 'w') as f:
 	f.write( json.dumps(pages) )
 
-total_time = end - start
-print("\n"+ str(total_time))
