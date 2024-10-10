@@ -25,7 +25,7 @@ jobs:
         PALIGO_TOKEN: ${{ secrets.PALIGO_TOKEN }}
         PALIGO_USER: ${{ secrets.PALIGO_USER }}
       run: |
-        echo "$env:PALIGO_USER"
+        echo "$PALIGO_USER"
         python -m pip install --upgrade pip
         pip install requests
         python3 test.py
