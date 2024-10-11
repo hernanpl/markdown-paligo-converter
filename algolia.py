@@ -1,11 +1,9 @@
 import json
 import os
-from algoliasearch.search_client import SearchClient
+from algoliasearch.search.client import SearchClient
 # pip install --upgrade algoliasearch
 
-search_data = "./help_site.json"
-
-with open(search_data, 'r') as f:
+with open("help_site.json", 'r') as f:
     site = json.loads(f.read())
 
 ALGOLIA_TOKEN = os.environ.get('ALGOLIA_TOKEN')
