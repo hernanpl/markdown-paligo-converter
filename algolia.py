@@ -1,7 +1,6 @@
 import json
 import os
-from algoliasearch.search.client import SearchClient
-# pip install --upgrade algoliasearch
+from algoliasearch.search_client import SearchClient
 
 with open("help_site.json", 'r') as f:
     site = json.loads(f.read())
