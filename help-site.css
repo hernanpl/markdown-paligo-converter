@@ -354,6 +354,16 @@ label {
   margin-top: 5px;
 }
 
+/* Swagger - OpenAPI styling */
+
+.swagger-ui .opblock.opblock-post {
+  background: var(--nx-swatch-green-95);
+  border-color: var(--nx-swatch-green-25);
+}
+
+.swagger-ui .opblock.opblock-put {
+  
+}
 
 div.feedback-panel {
   background-color: #ffffff;
@@ -1021,18 +1031,18 @@ li.next a.next:active {
 }
 
 .nx-list--numbered, .theme1 .procedure > li::before {
-  background-color: transparent;
-  color: var(--nx-color-text);
+  background-color: #350B8E;
+  color: white;
 }
 
 ol.procedure {
-  margin-left: 24px;
+  margin-left: 40px;
 }
 
 .procedure > li::before {
-  margin-left: -24px;
-  width: 12px;
-  height: 12px;
+  margin-left: -40px;
+  width: 24px;
+  height: 24px;
 }
 
 .nx-list--numbered .nx-list__item {
@@ -1248,6 +1258,49 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
 	position: absolute;
 	top: calc(100vh - 130px);
 }
+
+/* Swagger - OpenAPI Styles */
+
+.swagger-ui .opblock.opblock-post {
+  background: var(--nx-swatch-green-95) !important;
+  border-color: var(--nx-swatch-green-25) !important;
+}
+
+.swagger-ui .opblock.opblock-post .opblock-summary-method {
+  background: var(--nx-swatch-green-25) !important;
+}
+
+.swagger-ui .opblock.opblock-get {
+  background: var(--nx-swatch-blue-95) !important;
+  border-color: var(--nx-swatch-blue-40) !important;
+}
+
+.swagger-ui .opblock.opblock-get .opblock-summary-method {
+  background: var(--nx-swatch-blue-40) !important;
+}
+
+.swagger-ui .opblock.opblock-put {
+  background: var(--nx-swatch-orange-97) !important;
+  border-color: var(--nx-swatch-orange-40) !important;
+}
+
+.swagger-ui .opblock.opblock-put .opblock-summary-method {
+  background: var(--nx-swatch-orange-40) !important;
+}
+
+.swagger-ui .opblock.opblock-delete {
+  background: var(--nx-swatch-red-95) !important;
+  border-color: var(--nx-swatch-red-40) !important;
+}
+
+.swagger-ui .opblock.opblock-delete .opblock-summary-method {
+  background: var(--nx-swatch-red-40) !important;
+}
+
+.swagger-ui .try-out__btn {
+  display: none;
+}
+
 
 /* RESPONSIVE STYLES */
 
