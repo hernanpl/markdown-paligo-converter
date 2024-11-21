@@ -1274,11 +1274,9 @@ ul.productlist {
 }
 
 /* show the panel when the page includes one of the taxonomies */
-.taxonomy-products-lifecycle ul.productlist,
-.taxonomy-products-repository-firewall ul.productlist,
-.taxonomy-products-sbom-manager ul.productlist,
-.taxonomy-products-developer ul.productlist,
-.taxonomy-products-nexus-repository-3 ul.productlist {
+
+.taxonomy-nexus-oss ul.nexuslist,
+.taxonomy-nexus-pro ul.nexuslist {
     display: inline-block;
     border-radius: 8px;
 }
@@ -1307,7 +1305,6 @@ ul.nexuslist li.nexus {
 
 .taxonomy-nexus-pro .pro:before,
 .taxonomy-nexus-oss .oss:before
-
 {
     content: '\f00c';
     font-family: FontAwesome;
