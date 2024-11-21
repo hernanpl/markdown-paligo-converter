@@ -1,7 +1,9 @@
 $(document).ready(function (){
     setWelcomeText();
+    addProductsList();
     $(document).ajaxComplete(function () {
         setWelcomeText();
+        addProductsList();
     });
     addMySonatypeLink();
 });
@@ -172,4 +174,20 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-modal-example-questions", "How do I install the IQ server?,How do routing rules work?,How do I create a support ticket?,What are Sonatype vulnerability IDs?");
     document.body.appendChild(scriptEle);
 });
+
+function addProductsList () {
+    if (! $("ul.productlist").length) {
+        var producttypelist = '<ul class="productlist">' +
+        '<li class="Products">Sonatype platform: </li>' +
+        '<li class="Integrations">Integrations</li>' +
+        '<li class="IQ Server">IQ Server</li>' +
+        '<li class="Lifecycle">Lifecycle</li>' +
+        '<li class="Repository Firewall">Repository Firewall</li>' +
+        '<li class="SBOM Manager">SBOM Manager</li>' +
+        '<li class="Developer">Developer</li>' +
+        '<li class="Nexus Repository 3">Nexus Repository 3</li>' +
+        '</ul>';
+        $(producttypelist).insertAfter('#topic-content > .section > .titlepage');
+    }
+}
 
