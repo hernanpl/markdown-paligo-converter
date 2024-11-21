@@ -178,14 +178,11 @@ $(document).ready(function () {
 function addProductsList () {
     if (! $("ul.productlist").length) {
         var producttypelist = '<ul class="productlist">' +
-        '<li class="products">Sonatype platform: </li>' +
-        '<li class="integrations">Integrations</li>' +
-        '<li class="iq-server">IQ Server</li>' +
-        '<li class="lifecycle">Lifecycle</li>' +
-        '<li class="repository-firewall">Repository Firewall</li>' +
-        '<li class="sbom-manager">SBOM Manager</li>' +
         '<li class="developer">Developer</li>' +
+	'<li class="lifecycle">Lifecycle</li>' +
         '<li class="nexus-repository-3">Nexus Repository 3</li>' +
+	'<li class="repository-firewall">Repository Firewall</li>' +
+        '<li class="sbom-manager">SBOM Manager</li>' +
         '</ul>';
         $(producttypelist).insertAfter('#topic-content > .section > .titlepage');
     }
