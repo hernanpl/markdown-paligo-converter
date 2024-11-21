@@ -1259,6 +1259,110 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
 	top: calc(100vh - 130px);
 }
 
+/* Applicability Panel STYLES */
+
+ul.productlist {
+    display: none;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /*background-color: #333333;*/
+    margin-bottom: 1em;
+}
+
+.taxonomy-products-integrations ul.productlist,
+.taxonomy-products-iq-server ul.productlist,
+.taxonomy-products-lifecycle ul.productlist,
+.taxonomy-products-repository-firewall ul.productlist,
+.taxonomy-products-sbom-manager ul.productlist,
+.taxonomy-products-developer ul.productlist,
+.taxonomy-products-nexus-repository-3 ul.productlist {
+    display: inline-block;
+    border-radius: 8px;
+}
+
+ul.productlist li {
+    float: left;
+    display: inline-block;
+    color: #bbb;
+    text-align: center;
+    padding: 20px;
+    background-color: #eee;
+}
+
+ul.productlist li.products {
+    color: #444;
+    font-weight: bold;
+}
+
+.taxonomy-products-integrations .integrations,
+.taxonomy-products-integrations .iq-server,
+.taxonomy-products-integrations .lifecycle,
+.taxonomy-products-integrations .repository-firewall,
+.taxonomy-products-integrations .sbom-manager,
+.taxonomy-products-integrations .developer,
+.taxonomy-products-integrations .nexus-repository-3,
+.taxonomy-products-iq-server .iq-server,
+.taxonomy-products-iq-server .lifecycle,
+.taxonomy-products-iq-server .repository-firewall,
+.taxonomy-products-iq-server .sbom-manager,
+.taxonomy-products-iq-server .developer,
+.taxonomy-products-iq-server .nexus-repository-3,
+.taxonomy-products-lifecycle .lifecycle,
+.taxonomy-products-lifecycle .repository-firewall,
+.taxonomy-products-lifecycle .sbom-manager,
+.taxonomy-products-lifecycle .developer,
+.taxonomy-products-lifecycle .nexus-repository-3,
+.taxonomy-products-repository-firewall .repository-firewall,
+.taxonomy-products-repository-firewall .sbom-manager,
+.taxonomy-products-repository-firewall .developer,
+.taxonomy-products-repository-firewall .nexus-repository-3,
+.taxonomy-products-sbom-manager .sbom-manager,
+.taxonomy-products-sbom-manager .developer,
+.taxonomy-products-sbom-manager .nexus-repository-3,
+.taxonomy-products-developer .developer,
+.taxonomy-products-developer .nexus-repository-3,
+.taxonomy-products-nexus-repository-3 .nexus-repository-3,
+ {
+    color: #444;
+}
+
+.taxonomy-products-integrations .integrations:before,
+.taxonomy-products-integrations .iq-server:before,
+.taxonomy-products-integrations .lifecycle:before,
+.taxonomy-products-integrations .repository-firewall:before,
+.taxonomy-products-integrations .sbom-manager:before,
+.taxonomy-products-integrations .developer:before,
+.taxonomy-products-integrations .nexus-repository-3:before,
+.taxonomy-products-iq-server .iq-server:before,
+.taxonomy-products-iq-server .lifecycle:before,
+.taxonomy-products-iq-server .repository-firewall:before,
+.taxonomy-products-iq-server .sbom-manager:before,
+.taxonomy-products-iq-server .developer:before,
+.taxonomy-products-iq-server .nexus-repository-3:before,
+.taxonomy-products-lifecycle .lifecycle:before,
+.taxonomy-products-lifecycle .repository-firewall:before,
+.taxonomy-products-lifecycle .sbom-manager:before,
+.taxonomy-products-lifecycle .developer:before,
+.taxonomy-products-lifecycle .nexus-repository-3:before,
+.taxonomy-products-repository-firewall .repository-firewall:before,
+.taxonomy-products-repository-firewall .sbom-manager:before,
+.taxonomy-products-repository-firewall .developer:before,
+.taxonomy-products-repository-firewall .nexus-repository-3:before,
+.taxonomy-products-sbom-manager .sbom-manager:before,
+.taxonomy-products-sbom-manager .developer:before,
+.taxonomy-products-sbom-manager .nexus-repository-3:before,
+.taxonomy-products-developer .developer:before,
+.taxonomy-products-developer .nexus-repository-3:before,
+.taxonomy-products-nexus-repository-3 .nexus-repository-3:before,
+.taxonomy-parenttaxonomytag-childtaxonomytag3 .childtaxonomytag3:before,{
+    content: '\f00c';
+    font-family: FontAwesome;
+    margin-right: 0.5em;
+    color: #1976d2;
+}
+
 /* Swagger - OpenAPI Styles */
 
 .swagger-ui .opblock.opblock-post {
