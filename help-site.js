@@ -1,9 +1,9 @@
 $(document).ready(function (){
     setWelcomeText();
-    addProductsList();
+    addNexusList();
     $(document).ajaxComplete(function () {
         setWelcomeText();
-        addProductsList();
+        addNexusList();
     });
     addMySonatypeLink();
 });
@@ -175,16 +175,13 @@ $(document).ready(function () {
     document.body.appendChild(scriptEle);
 });
 
-function addProductsList () {
-    if (! $("ul.productlist").length) {
-        var producttypelist = '<ul class="productlist">' +
-        '<li class="developer">Developer</li>' +
-	'<li class="lifecycle">Lifecycle</li>' +
-        '<li class="nexus-repository-3">Nexus Repository 3</li>' +
-	'<li class="repository-firewall">Repository Firewall</li>' +
-        '<li class="sbom-manager">SBOM Manager</li>' +
+function addNexusList () {
+    if (! $("ul.nexuslist").length) {
+        var nexustypelist = '<ul class="nexuslist">' +
+        '<li class="oss">OSS</li>' +
+	'<li class="pro">PRO</li>' +
         '</ul>';
-        $(producttypelist).insertAfter('#topic-content > .section > .titlepage');
+        $(nexustypelist).insertAfter('#topic-content > .section > .titlepage');
     }
 }
 
