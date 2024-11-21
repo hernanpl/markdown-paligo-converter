@@ -1263,7 +1263,7 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
 
 /* default style for panel where it will be hidden unless the page includes one of the taxonomies */
 
-ul.productlist {
+ul.nexuslist {
     display: none;
     list-style-type: none;
     margin: 0;
