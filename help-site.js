@@ -178,6 +178,7 @@ $(document).ready(function () {
 function addNexusList () {
     if (! $("ul.nexuslist").length) {
         var nexustypelist = '<ul class="nexuslist">' +
+        '<li class="nexus">Nexus Repository 3: </li>' +
         '<li class="oss">OSS</li>' +
 	'<li class="pro">PRO</li>' +
         '</ul>';
