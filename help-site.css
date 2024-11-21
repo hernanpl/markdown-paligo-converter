@@ -1284,7 +1284,7 @@ ul.productlist {
 }
 
 /* styling for each product element */
-ul.productlist li {
+ul.nexuslist li {
     float: left;
     display: inline-block;
     color: #bbb;
@@ -1294,25 +1294,20 @@ ul.productlist li {
     background-color: #eee;
 }
 
-ul.productlist li.products {
+ul.nexuslist li.nexus {
     color: #444;
     font-weight: bold;
 }
 
-.taxonomy-products-lifecycle .lifecycle,
-.taxonomy-products-repository-firewall .repository-firewall,
-.taxonomy-products-sbom-manager .sbom-manager,
-.taxonomy-products-developer .developer,
-.taxonomy-products-nexus-repository-3 .nexus-repository-3
+.taxonomy-nexus-pro .pro,
+.taxonomy-nexus-oss .oss
  {
     color: #444;
 }
 
-.taxonomy-products-lifecycle .lifecycle:before,
-.taxonomy-products-repository-firewall .repository-firewall:before,
-.taxonomy-products-sbom-manager .sbom-manager:before,
-.taxonomy-products-developer .developer:before,
-.taxonomy-products-nexus-repository-3 .nexus-repository-3:before
+.taxonomy-nexus-pro .pro:before,
+.taxonomy-nexus-oss .oss:before
+
 {
     content: '\f00c';
     font-family: FontAwesome;
