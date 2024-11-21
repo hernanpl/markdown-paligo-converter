@@ -1323,7 +1323,7 @@ ul.productlist li.products {
 .taxonomy-products-sbom-manager .nexus-repository-3,
 .taxonomy-products-developer .developer,
 .taxonomy-products-developer .nexus-repository-3,
-.taxonomy-products-nexus-repository-3 .nexus-repository-3,
+.taxonomy-products-nexus-repository-3 .nexus-repository-3
  {
     color: #444;
 }
@@ -1355,8 +1355,8 @@ ul.productlist li.products {
 .taxonomy-products-sbom-manager .nexus-repository-3:before,
 .taxonomy-products-developer .developer:before,
 .taxonomy-products-developer .nexus-repository-3:before,
-.taxonomy-products-nexus-repository-3 .nexus-repository-3:before,
-.taxonomy-parenttaxonomytag-childtaxonomytag3 .childtaxonomytag3:before,{
+.taxonomy-products-nexus-repository-3 .nexus-repository-3:before
+{
     content: '\f00c';
     font-family: FontAwesome;
     margin-right: 0.5em;
