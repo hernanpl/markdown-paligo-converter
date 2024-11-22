@@ -1261,8 +1261,7 @@ ul.itemizedlist.format-list .listitem .inlinemediaobject img {
 
 /* Applicability Panel STYLES */
 
-/* default style for panel where it will be hidden unless the page includes one of the taxonomies */
-
+/* default style for panel is hidden */
 ul.nexuslist {
     display: none;
     list-style-type: none;
@@ -1274,7 +1273,6 @@ ul.nexuslist {
 }
 
 /* show the panel when the page includes one of the taxonomies */
-
 .taxonomy-nexus-oss ul.nexuslist,
 .taxonomy-nexus-pro ul.nexuslist {
     display: inline-block;
@@ -1291,18 +1289,20 @@ ul.nexuslist li {
     padding: 10px 15px;
     background-color: #eee;
 }
-
+/* formatting for the header element */
 ul.nexuslist li.nexus {
     color: #444;
     font-weight: bold;
 }
 
+/* reset the color for active elements  */
 .taxonomy-nexus-pro .pro,
 .taxonomy-nexus-oss .oss
  {
     color: #444;
 }
 
+/* set the checkbox for active elements  */
 .taxonomy-nexus-pro .pro:before,
 .taxonomy-nexus-oss .oss:before
 {
