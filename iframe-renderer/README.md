@@ -1,4 +1,4 @@
-# HTML Iframe Renderer for SAGE Help docs
+# HTML Iframe Renderer
 
 This Python script is designed to prepare Sonatype Help documentation for use in air-gapped environments. Sonatype Help utilizes iframes to display various content types, such as release notes and compatibility information, which are inaccessible offline to SAGE clients. This script addresses this issue by processing the HTML files of an exported Paligo publication, embedding the content of iframes directly into the HTML to enable offline viewing. It also mirrors the folder structure and copies all non-HTML files to the output folder, ensuring the new folder is ready for use.
 
