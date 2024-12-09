@@ -17,7 +17,7 @@ def Breadcrumbs(my_id, my_list):
 				Breadcrumbs(dd['parent'], my_list)
 
 def process_taxonomies(taxonomies):
-	kk = {'Products':[],'Keywords':[]}
+	kk = {'Products':[],'Keywords':[],'Nexus':[]}
 	for tt in taxonomies:
 		kk[ taxo[ str(tt['id'])] ].append(tt['title'])
 	return kk
