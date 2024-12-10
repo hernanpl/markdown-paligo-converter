@@ -161,8 +161,10 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-user-analytics-fingerprint-enabled", "true");
     scriptEle.setAttribute("data-button-text", "Ask Sona");
     scriptEle.setAttribute("data-project-name", "Sonatype");
-    scriptEle.setAttribute("data-modal-title", "Sona - Sonatype Support AI");
-    scriptEle.setAttribute("data-modal-disclaimer", "Sona is constantly learning. Mistakes can happen. Please test before you deploy.");
+    scriptEle.setAttribute("data-project-color", "#5b0ae9"); 
+    scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
+    scriptEle.setAttribute("data-modal-title", "Ask Sona - Sonatype Documentation AI");
+    scriptEle.setAttribute("data-modal-disclaimer", "Ask Sona is the best way to find what you are looking for in the Sonatype Help Documentation. The AI behind Ask Sona is constantly learning. Let us know when it makes a mistake or you don't find what you are looking for.  We also love hearing when it gets it right as your feedback is always appreciated.");
     scriptEle.setAttribute("data-project-logo", "https://avatars.githubusercontent.com/u/44938?s=200&v=4");
     document.body.appendChild(scriptEle);
 });
