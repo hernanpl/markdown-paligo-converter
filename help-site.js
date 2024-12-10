@@ -160,18 +160,10 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-website-id", "aabc7cd2-f596-4f9a-bf86-175581544004");
     scriptEle.setAttribute("data-user-analytics-fingerprint-enabled", "true");
     scriptEle.setAttribute("data-button-text", "Ask Sona");
-    scriptEle.setAttribute("data-button-height", "7rem");
-    scriptEle.setAttribute("data-button-width", "7rem");
-    scriptEle.setAttribute("data-button-image-height", "64");
-    scriptEle.setAttribute("data-button-image-width", "64");
-    scriptEle.setAttribute("data-button-position-bottom", "120");
     scriptEle.setAttribute("data-project-name", "Sonatype");
     scriptEle.setAttribute("data-modal-title", "Sona - Sonatype Support AI");
     scriptEle.setAttribute("data-modal-disclaimer", "Sona is constantly learning. Mistakes can happen. Please test before you deploy.");
-    scriptEle.setAttribute("data-project-color", "#5b0ae9");
-    scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
     scriptEle.setAttribute("data-project-logo", "https://avatars.githubusercontent.com/u/44938?s=200&v=4");
-    scriptEle.setAttribute("data-modal-example-questions", "How do I install the IQ server?,How do routing rules work?,How do I create a support ticket?,What are Sonatype vulnerability IDs?");
     document.body.appendChild(scriptEle);
 });
 
