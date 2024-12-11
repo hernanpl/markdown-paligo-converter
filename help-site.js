@@ -160,14 +160,21 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-website-id", "aabc7cd2-f596-4f9a-bf86-175581544004");
     scriptEle.setAttribute("data-user-analytics-fingerprint-enabled", "true");
     scriptEle.setAttribute("data-button-text", "Ask Sona");
+    scriptEle.setAttribute("data-button-height", "7rem");
+    scriptEle.setAttribute("data-button-width", "7rem");
+    scriptEle.setAttribute("data-button-image-height", "64");
+    scriptEle.setAttribute("data-button-image-width", "64");
+    scriptEle.setAttribute("data-button-position-bottom", "120px");
     scriptEle.setAttribute("data-project-name", "Sonatype");
-    scriptEle.setAttribute("data-project-color", "#5b0ae9"); 
-    scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
     scriptEle.setAttribute("data-modal-title", "Ask Sona - Sonatype Documentation AI");
-    scriptEle.setAttribute("data-modal-disclaimer", "Ask Sona is the best way to find what you are looking for in the Sonatype Help Documentation. The AI behind Ask Sona is constantly learning. Let us know when it makes a mistake or you don't find what you are looking for.  We also love hearing when it gets it right as your feedback is always appreciated.");
+    scriptEle.setAttribute("data-modal-disclaimer", "Ask Sona is the best way to find what you are looking for in the Sonatype Help Documentation. /nThe AI behind Ask Sona is constantly learning. Let us know when it makes a mistake or you don't find what you are looking for.  /nWe also love hearing when Sona is right as your feedback is always appreciated.");
+    scriptEle.setAttribute("data-project-color", "#5b0ae9");
+    scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
     scriptEle.setAttribute("data-project-logo", "https://avatars.githubusercontent.com/u/44938?s=200&v=4");
+    // scriptEle.setAttribute("data-modal-example-questions", "How do I install the IQ server?,How do routing rules work?,How do I create a support ticket?,What are Sonatype vulnerability IDs?");
     document.body.appendChild(scriptEle);
 });
+
 
 function addNexusList () {
     if (! $("ul.nexuslist").length) {
