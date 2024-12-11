@@ -1,9 +1,7 @@
 $(document).ready(function (){
     setWelcomeText();
-    addNexusList();
     $(document).ajaxComplete(function () {
         setWelcomeText();
-        addNexusList();
     });
     addMySonatypeLink();
 });
