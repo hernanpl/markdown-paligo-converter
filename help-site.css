@@ -673,6 +673,17 @@ li.next a.next:active {
 }
 
 /* LANDING PAGE */
+#kapa-widget-container button{
+  position: fixed; 
+  bottom: 100px;
+  right: 20px; 
+  height: 7rem; 
+  width: 7rem; 
+  padding: 0px; 
+  background-color: rgb(91, 10, 233); 
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 10px; 
+  z-index: 199;
+}
 
 .portal-header::before {
   background-color: unset;
