@@ -164,8 +164,13 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-button-image-width", "64");
     scriptEle.setAttribute("data-button-position-bottom", "120px");
     scriptEle.setAttribute("data-project-name", "Sonatype");
-    scriptEle.setAttribute("data-modal-title", "Ask Sona - Sonatype Documentation AI");
-    scriptEle.setAttribute("data-modal-disclaimer", "Ask Sona is the best way to find what you are looking for in the Sonatype Help Documentation. /nThe AI behind Ask Sona is constantly learning. Let us know when it makes a mistake or you don't find what you are looking for.  /nWe also love hearing when Sona is right as your feedback is always appreciated.");
+    scriptEle.setAttribute("data-modal-title", "Sona - Sonatype Documentation AI");
+    scriptEle.setAttribute("data-modal-disclaimer", 
+        "Sona is the best way to find answers from the Sonatype Help Documentation. " +
+        "\n\nThe AI behind Sona is constantly learning. We love hearing your feedback " + 
+        " when Sona makes a mistake or doesn't know how to answer your questions.  " + 
+        "We also love hearing when Sona is right! Give us a thumbs up or down and include a note when you can. " + 
+        "\n\nReach us directly at docs@sonatype.com");
     scriptEle.setAttribute("data-project-color", "#5b0ae9");
     scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
     scriptEle.setAttribute("data-project-logo", "https://avatars.githubusercontent.com/u/44938?s=200&v=4");
