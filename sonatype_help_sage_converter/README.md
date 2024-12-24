@@ -1,10 +1,10 @@
 # Sonatype Help SAGE Converter
 
-This Python script prepares Sonatype Help documentation for use in air-gapped environments such as SAGE/NDE. 
+This Python script automates the process of preparing Sonatype Help documentation for use in air-gapped environments such as SAGE/NDE.
 
-Sonatype Help often uses external links and iframes for content like release notes and compatibility information, which are inaccessible offline. Modifying the HTML files manually so they're SAGE-ready would require much effort from the technical writing team.
+Sonatype Help frequently uses external links and iframes to display content like release notes and compatibility information. This content is inaccessible in offline environments. Manually modifying the HTML files to make them SAGE-ready would be time-consuming and prone to errors.
 
-This script addresses this problem by scanning Paligo's HTML export, embedding iframe content directly into HTML files, and modifying external links.
+This script solves this problem by automatically scanning the HTML export from Paligo, embedding iframe content directly into the HTML files, and modifying external links to ensure offline accessibility
 
 ## Features
 
