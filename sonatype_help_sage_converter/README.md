@@ -4,7 +4,7 @@ This Python script automates the process of preparing Sonatype Help documentatio
 
 Sonatype Help frequently uses external links and iframes to display content like release notes and compatibility information. This content is inaccessible in offline environments. Manually modifying the HTML files to make them SAGE-ready would be time-consuming and prone to errors.
 
-This script solves this problem by automatically scanning the HTML export from Paligo, embedding iframe content directly into the HTML files, and modifying external links to ensure offline accessibility
+This script solves this problem by automatically scanning the HTML export from Paligo, embedding iframe content directly into the HTML files, and modifying external links to ensure offline accessibility.
 
 ## Features
 
