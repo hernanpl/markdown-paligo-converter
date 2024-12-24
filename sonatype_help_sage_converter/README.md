@@ -27,24 +27,22 @@ It is recommended to run this script in a virtual environment to avoid dependenc
 
 1. **Create a virtual environment:**
 	```console
-	 python3 -m venv .venv 
+	python3 -m venv .venv 
 	```
-
 2.  **Activate the virtual environment:**
 	```console
-	 source .venv/bin/activate
+	source .venv/bin/activate
 	```
-    
 3.  **Install the required libraries using pip:**
 	```console
-	 pip install requests beautifulsoup4 requests
+	pip install requests beautifulsoup4 requests
 	```
 ## Usage
 
 1.  **Save the script:** Save the script as a Python file named `sonatype_help_sage_converter.py`.
 2. **Make script executable:**
 	```console
-	 chmod u+x sonatype_help_sage_converter.py
+	chmod u+x sonatype_help_sage_converter.py
 	```
 3.  **Create folders:**
     -   Create an input folder (e.g., `html_old`) and place your unzipped Paligo publication files there.
@@ -58,5 +56,5 @@ It is recommended to run this script in a virtual environment to avoid dependenc
     ```
 5.  **Run the script:** Execute the script from your terminal:
     ```
-     python sonatype_help_sage_converter.py
+    python sonatype_help_sage_converter.py
     ```
