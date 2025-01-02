@@ -117,7 +117,7 @@ html {
   border: 2px solid #0071C5;
 }
 
-/* Reset margin/padding on page layout elements */
+Reset margin/padding on page layout elements */
 .site-body-container, .site-body-row {
   margin: 0;
   padding: 0;
@@ -415,6 +415,11 @@ h5, .h5 {
 h2.title, h3.title, h4.title {
 margin-top: -60px;
 padding-top: 70px;
+}
+
+.section-divider {
+  border-top: 2px solid #ccc; 
+  margin: 20px 0; 
 }
 
 .nx-p {
