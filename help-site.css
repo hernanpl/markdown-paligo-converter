@@ -379,6 +379,15 @@ div.feedback-panel p {
   margin: 0;
 }
 
+/* Smaller iframes height. Mainly used for the Compatibility section */
+
+iframe.external-200 {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: none;
+}
+
 /* Typography */
 
 h1, h2, h3, h4 {
