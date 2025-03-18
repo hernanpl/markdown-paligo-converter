@@ -141,7 +141,9 @@ Reset margin/padding on page layout elements */
   white-space: normal;
   width: var(--nx-width-sidebar);
   max-width: var(--nx-width-sidebar);
+  z-index: auto; /* prevent menu overlap with Kapa modal */
 }
+
 /* 
 .topic.content-container {
   max-width: var(--nx-width-content);
