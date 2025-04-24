@@ -761,7 +761,7 @@ li.next a.next:active {
 }
 
 .cat-panel-2 {
-  content: url('../en/image/uuid-40c7d9d8-d27a-3846-0ce0-2f0eaf339136g.png');
+  content: url('../en/image/uuid-40c7d9d8-d27a-3846-0ce0-2f0eaf339136.png');
 }
 
 .cat-panel-3 {
@@ -1393,6 +1393,11 @@ ul.nexuslist li.nexus {
     margin-left: 0;
   }
 
+   .portal-publications .inner-row::before {
+     content: none !important;
+     display: none !important;
+   }
+
   .site-content {
     margin-left: 0;
     width: var(--nx-width-content);
@@ -1412,6 +1417,24 @@ ul.nexuslist li.nexus {
   .page-toc .pager {
     float: none;
     width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .portal-publications .inner-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    justify-content: start;
+    justify-items: stretch;
+    margin: var(--nx-spacing-4x) 0;
+  }
+
+  .portal-single-publication,
+  .nx-card {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
   }
 }
 
