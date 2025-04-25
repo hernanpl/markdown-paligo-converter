@@ -35,24 +35,27 @@ $(document).ready(function (){
     }
 });
 
-$(document).ready(function (){
-    var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
-    var cloneLink = "https://open-docs.neuvector.com/";
-    var cloneTitle = "Sonatype Container";
-    var $original = $('.portal-single-publication').last();
-    var $clone = $original.clone();
+$(document).ready(function () {
+  var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
+  var cloneLink = "https://open-docs.neuvector.com/";
+  var cloneTitle = "Sonatype Container";
+  var cloneSubtext = "Security for Kubernetes-native containerized workloads.";
 
-    $clone.children('a').first().attr('href', cloneLink);
-    $clone.find('.cat-panel').first()
-        .removeClass()
-        .addClass('fa cat-panel')
-        .closest('a')
-        .prepend('<img style="margin-bottom:16px;height:64px;" src="' + cloneIcon + '"></img>')
-        .find('.publication-icon')
-        .remove();
+  var $original = $('.portal-single-publication').last();
+  var $clone = $original.clone();
 
-    $clone.find('h3').text(cloneTitle);
-    $original.after($clone);
+  var $link = $clone.find('a');
+  $link.empty(); // clear out old content
+
+  var $wrapper = $('<div class="card-top-content"></div>');
+  var $icon = $('<div class="publication-icon"><img style="height:40px;" src="' + cloneIcon + '" /></div>');
+  var $title = $('<h3>' + cloneTitle + '</h3>');
+  var $subtext = $('<p class="card-subtext">' + cloneSubtext + '</p>');
+
+  $wrapper.append($icon).append($title);
+  $link.attr('href', cloneLink).append($wrapper).append($subtext);
+
+  $original.after($clone);
 });
 
 function addSearch() {
@@ -211,7 +214,7 @@ $(document).ready(function () {
         subtext = 'Block malicious components before they enter your software supply chain.';
         break;
       case 'Sonatype Nexus Repository':
-        subtext = 'Universal binary repository manager.';
+        subtext = 'Store, organize, and share software components securely and efficiently.';
         break;
       case 'Sonatype SBOM Manager':
         subtext = 'Ensure adherence with automated software bill of materials generation and reporting.';
