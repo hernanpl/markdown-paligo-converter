@@ -801,6 +801,17 @@ li.next a.next:active {
   margin-left: 24px; 
 }
 
+.portal-single-publication > .card-subtext {
+  margin-top: 0px;
+  margin-left: 24px;
+  margin-right: 24px;
+  margin-bottom: 24px;
+  font-size: 0.9em;
+  color: var(--nx-color-text);
+  line-height: 1.4;
+  text-align: left;
+}
+
 .nx-card>:first-child, .portal-single-publication>:first-child {
   margin-top: 0
 }
@@ -2369,3 +2380,27 @@ ul.nexuslist li.nexus {
   }
 }
 
+.portal-single-publication a {
+  display: flex;
+  flex-direction: column;           /* stack icon, title, and subtext vertically */
+  align-items: flex-start;          /* left-align content */
+  padding: 26px 24px;
+}
+
+.card-top-content {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px; /* spacing between title and subtext */
+}
+
+.card-top-content h3 {
+  margin: 0 0 0 12px; /* spacing between icon and title */
+}
+
+.card-subtext {
+  font-size: 0.9em;
+  color: var(--nx-color-text);
+  margin: 0;
+  line-height: 1.4;
+  text-align: left;
+}

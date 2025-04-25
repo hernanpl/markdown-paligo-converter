@@ -190,3 +190,54 @@ function addNexusList () {
     }
 }
 
+$(document).ready(function () {
+  $('.portal-single-publication').each(function () {
+    const $card = $(this);
+    const title = $card.find('h3').text().trim();
+    let subtext = '';
+
+    // Define subtext based on title
+    switch (title) {
+      case 'Sonatype Product Overview':
+        subtext = 'Important announcements, sunsetting information, and solution overview.';
+        break;
+      case 'Sonatype IQ Server':
+        subtext = 'Downloads and system requirements for the server that powers Lifecycle, Developer, SBOM Manager, and Firewall.';
+        break;
+      case 'Sonatype Lifecycle':
+        subtext = 'Policy enforcement throughout the software development lifecycle.';
+        break;
+      case 'Sonatype Repository Firewall':
+        subtext = 'Block malicious components before they enter your software supply chain.';
+        break;
+      case 'Sonatype Nexus Repository':
+        subtext = 'Universal binary repository manager.';
+        break;
+      case 'Sonatype SBOM Manager':
+        subtext = 'Ensure adherence with automated software bill of materials generation and reporting.';
+        break;
+      case 'Sonatype Developer':
+        subtext = 'Developer-centric tools for managing open-source component quality.';
+        break;
+      case 'Sonatype Integrations':
+        subtext = 'CI/CD, SCM, and IDE plugins for Sonatype solutions.';
+        break;
+      case 'SAGE Landing Page':
+        subtext = 'Sonatype disconnected solutions.';
+        break;
+    }
+
+    if (subtext) {
+      // Only add if it doesn’t already exist
+      if ($card.find('.card-subtext').length === 0) {
+        const title = $card.find('h3').detach(); // grab title
+            const icon = $card.find('.publication-icon').detach(); // grab icon
+            const $wrapper = $('<div class="card-top-content"></div>');
+            $wrapper.append(icon).append(title);
+            $card.find('a').empty().append($wrapper).append(`<p class="card-subtext">${subtext}</p>`);
+          }
+    }
+  });
+});
+
+
