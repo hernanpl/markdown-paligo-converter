@@ -141,6 +141,7 @@ Reset margin/padding on page layout elements */
   white-space: normal;
   width: var(--nx-width-sidebar);
   max-width: var(--nx-width-sidebar);
+  padding-bottom: 55px;
   z-index: auto; /* prevent menu overlap with Kapa modal */
 }
 
@@ -191,7 +192,6 @@ Reset margin/padding on page layout elements */
   padding-top: 24px;
   position: sticky;
   top: 64px;		
-  z-index: 100;
   background: #FFFFFF;
 }
 
@@ -1514,6 +1514,10 @@ ul.nexuslist li.nexus {
     max-width: var(--nx-width-sidebar);
   }
 
+  .collapse.in {
+    z-index: 100;
+  }
+
   .fixed-toolbar .site-content {
     margin: 0;
     padding: 0;
@@ -1651,7 +1655,6 @@ ul.nexuslist li.nexus {
 
   .site-content main {
     width: 100%;
-    border: 1px solid #0f0;
   }
 
   div.feedback-panel {
