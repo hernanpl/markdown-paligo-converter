@@ -35,24 +35,27 @@ $(document).ready(function (){
     }
 });
 
-$(document).ready(function (){
-    var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
-    var cloneLink = "https://open-docs.neuvector.com/";
-    var cloneTitle = "Sonatype Container";
-    var $original = $('.portal-single-publication').last();
-    var $clone = $original.clone();
+$(document).ready(function () {
+  var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
+  var cloneLink = "https://open-docs.neuvector.com/";
+  var cloneTitle = "Sonatype Container";
+  var cloneSubtext = "Security for Kubernetes-native containerized workloads.";
 
-    $clone.children('a').first().attr('href', cloneLink);
-    $clone.find('.cat-panel').first()
-        .removeClass()
-        .addClass('fa cat-panel')
-        .closest('a')
-        .prepend('<img style="margin-bottom:16px;height:64px;" src="' + cloneIcon + '"></img>')
-        .find('.publication-icon')
-        .remove();
+  var $original = $('.portal-single-publication').last();
+  var $clone = $original.clone();
 
-    $clone.find('h3').text(cloneTitle);
-    $original.after($clone);
+  var $link = $clone.find('a');
+  $link.empty(); // clear out old content
+
+  var $wrapper = $('<div class="card-top-content"></div>');
+  var $icon = $('<div class="publication-icon"><img style="height:40px;" src="' + cloneIcon + '" /></div>');
+  var $title = $('<h3>' + cloneTitle + '</h3>');
+  var $subtext = $('<p class="card-subtext">' + cloneSubtext + '</p>');
+
+  $wrapper.append($icon).append($title);
+  $link.attr('href', cloneLink).append($wrapper).append($subtext);
+
+  $original.after($clone);
 });
 
 function addSearch() {
@@ -189,4 +192,55 @@ function addNexusList () {
         $(nexustypelist).insertAfter('#topic-content > .section > .titlepage');
     }
 }
+
+$(document).ready(function () {
+  $('.portal-single-publication').each(function () {
+    const $card = $(this);
+    const title = $card.find('h3').text().trim();
+    let subtext = '';
+
+    // Define subtext based on title
+    switch (title) {
+      case 'Sonatype Product Overview':
+        subtext = 'Important announcements, sunsetting information, and solution overview.';
+        break;
+      case 'Sonatype IQ Server':
+        subtext = 'Downloads and system requirements for the server that powers Lifecycle, Developer, SBOM Manager, and Firewall.';
+        break;
+      case 'Sonatype Lifecycle':
+        subtext = 'Policy enforcement throughout the software development lifecycle.';
+        break;
+      case 'Sonatype Repository Firewall':
+        subtext = 'Block malicious components before they enter your software supply chain.';
+        break;
+      case 'Sonatype Nexus Repository':
+        subtext = 'Store, organize, and share software components securely and efficiently.';
+        break;
+      case 'Sonatype SBOM Manager':
+        subtext = 'Ensure adherence with automated software bill of materials generation and reporting.';
+        break;
+      case 'Sonatype Developer':
+        subtext = 'Developer-centric tools for managing open-source component quality.';
+        break;
+      case 'Sonatype Integrations':
+        subtext = 'CI/CD, SCM, and IDE plugins for Sonatype solutions.';
+        break;
+      case 'SAGE Landing Page':
+        subtext = 'Sonatype disconnected solutions.';
+        break;
+    }
+
+    if (subtext) {
+      // Only add if it doesn’t already exist
+      if ($card.find('.card-subtext').length === 0) {
+        const title = $card.find('h3').detach(); // grab title
+            const icon = $card.find('.publication-icon').detach(); // grab icon
+            const $wrapper = $('<div class="card-top-content"></div>');
+            $wrapper.append(icon).append(title);
+            $card.find('a').empty().append($wrapper).append(`<p class="card-subtext">${subtext}</p>`);
+          }
+    }
+  });
+});
+
 
