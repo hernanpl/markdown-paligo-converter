@@ -88,9 +88,9 @@ function addSearch() {
     var index = client.initIndex(publication_id);
     var products = $("meta[name='Products']").attr("content");
 
-    $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " + 
-      "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " + 
-      ".site-body #aa-search-input, .site-header #aa-search-input, " + 
+    $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " +
+      "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " +
+      ".site-body #aa-search-input, .site-header #aa-search-input, " +
       ".site-body .aa-search-input, .site-header .aa-search-input").keydown(function (event) {
         if (event.keyCode == 13) {
             event.preventDefault();
@@ -108,9 +108,9 @@ function addSearch() {
         }
     });
 
-    $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " + 
-      "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " + 
-      ".site-body #aa-search-input, .site-header #aa-search-input, " + 
+    $("[data-portal-language='" + portalLanguage + "'] #aa-search-input, " +
+      "[data-portal-language='" + portalLanguage + "'] .aa-search-input, " +
+      ".site-body #aa-search-input, .site-header #aa-search-input, " +
       ".site-body .aa-search-input, .site-header .aa-search-input").autocomplete({
         hint: false,
         autoselect: false,
@@ -127,19 +127,19 @@ function addSearch() {
                 var body = suggestion.body;
                 var title = suggestion.title;
                 var breadcrumbs = suggestion.breadcrumbs;
-                
+
                 if (products.length !== 0) {
                     products = products[0]
-                } else { 
+                } else {
                     products = 'Help Site'
                 }
-                
-                var html = '<a href="' + up + suggestion.url + 
-                    '"><div class="aa-search-container" data-toggle="tooltip" title="' + breadcrumbs + 
-                    '"><div class="aa-search-title">' + title + 
-                    '</div><div class="aa-search-product">' + products + 
-                    '</div><div class="aa-search-body">' + body + 
-                    '</div><div class="aa-search-url">' + suggestion.url + 
+
+                var html = '<a href="' + up + suggestion.url +
+                    '"><div class="aa-search-container" data-toggle="tooltip" title="' + breadcrumbs +
+                    '"><div class="aa-search-title">' + title +
+                    '</div><div class="aa-search-product">' + products +
+                    '</div><div class="aa-search-body">' + body +
+                    '</div><div class="aa-search-url">' + suggestion.url +
                     '</div></div></a>';
                 return html;
             }
@@ -155,29 +155,29 @@ function addSearch() {
 
 $(document).ready(function () {
     let scriptEle = document.createElement("script");
+    scriptEle.setAttribute("async", "true");
+    scriptEle.setAttribute("data-button-height", "6.3rem");
+    scriptEle.setAttribute("data-button-image-height", "58");
+    scriptEle.setAttribute("data-button-image-width", "55");
+    scriptEle.setAttribute("data-button-position-bottom", "120px");
+    scriptEle.setAttribute("data-button-text", "Ask Sona");
+    scriptEle.setAttribute("data-button-text-font-size", "1rem");
+    scriptEle.setAttribute("data-button-text-font-weight", "800");
+    scriptEle.setAttribute("data-modal-disclaimer",
+        "Ask Sona AI learns from our help resources and is always improving. Please verify important details before use.");
+    scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
+    scriptEle.setAttribute("data-modal-header-bg-color", "#7034EE");
+    scriptEle.setAttribute("data-modal-header-padding", "10px");
+    scriptEle.setAttribute("data-modal-image-height", "38");
+    scriptEle.setAttribute("data-modal-image-width", "35");
+    scriptEle.setAttribute("data-modal-title", "Ask Sona");
+    scriptEle.setAttribute("data-project-color", "#7034EE");
+    scriptEle.setAttribute("data-project-logo", "https://help.sonatype.com/en/image/uuid-35fc9ed7-de56-4668-52d1-d116fb0e5197.png");
+    scriptEle.setAttribute("data-project-name", "Sonatype");
+    scriptEle.setAttribute("data-user-analytics-fingerprint-enabled", "true");
+    scriptEle.setAttribute("data-website-id", "aabc7cd2-f596-4f9a-bf86-175581544004");
     scriptEle.setAttribute("src", "https://widget.kapa.ai/kapa-widget.bundle.js");
     scriptEle.setAttribute("type", "text/javascript");
-    scriptEle.setAttribute("async", true);
-    scriptEle.setAttribute("data-website-id", "aabc7cd2-f596-4f9a-bf86-175581544004");
-    scriptEle.setAttribute("data-user-analytics-fingerprint-enabled", "true");
-    scriptEle.setAttribute("data-button-text", "Ask Sona");
-    scriptEle.setAttribute("data-button-height", "7rem");
-    scriptEle.setAttribute("data-button-width", "7rem");
-    scriptEle.setAttribute("data-button-image-height", "64");
-    scriptEle.setAttribute("data-button-image-width", "64");
-    scriptEle.setAttribute("data-button-position-bottom", "120px");
-    scriptEle.setAttribute("data-project-name", "Sonatype");
-    scriptEle.setAttribute("data-modal-title", "Sona - Sonatype Documentation AI");
-    scriptEle.setAttribute("data-modal-disclaimer", 
-        "Sona is the best way to find answers from the Sonatype Help Documentation. " +
-        "\n\nThe AI behind Sona is constantly learning. We love hearing your feedback " + 
-        " when Sona makes a mistake or doesn't know how to answer your questions.  " + 
-        "We also love hearing when Sona is right! Give us a thumbs up or down and include a note when you can. " + 
-        "\n\nReach us directly at docs@sonatype.com");
-    scriptEle.setAttribute("data-project-color", "#5b0ae9");
-    scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
-    scriptEle.setAttribute("data-project-logo", "https://avatars.githubusercontent.com/u/44938?s=200&v=4");
-    // scriptEle.setAttribute("data-modal-example-questions", "How do I install the IQ server?,How do routing rules work?,How do I create a support ticket?,What are Sonatype vulnerability IDs?");
     document.body.appendChild(scriptEle);
 });
 
