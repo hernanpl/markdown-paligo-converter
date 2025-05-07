@@ -163,6 +163,7 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-button-text", "Ask Sona");
     scriptEle.setAttribute("data-button-text-font-size", "1rem");
     scriptEle.setAttribute("data-button-text-font-weight", "800");
+    scriptEle.setAttribute("data-button-width", "5.5rem");
     scriptEle.setAttribute("data-modal-disclaimer",
         "Ask Sona AI learns from our help resources and is always improving. Please verify important details before use.");
     scriptEle.setAttribute("data-modal-disclaimer-text-color", "black");
@@ -171,6 +172,9 @@ $(document).ready(function () {
     scriptEle.setAttribute("data-modal-image-height", "38");
     scriptEle.setAttribute("data-modal-image-width", "35");
     scriptEle.setAttribute("data-modal-title", "Ask Sona");
+    scriptEle.setAttribute("data-modal-title-color", "white");
+    scriptEle.setAttribute("data-modal-title-font-size", "2rem");
+    scriptEle.setAttribute("data-modal-title-font-weight", "semi-bold");
     scriptEle.setAttribute("data-project-color", "#7034EE");
     scriptEle.setAttribute("data-project-logo", "https://help.sonatype.com/en/image/uuid-35fc9ed7-de56-4668-52d1-d116fb0e5197.png");
     scriptEle.setAttribute("data-project-name", "Sonatype");
