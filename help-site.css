@@ -597,6 +597,7 @@ padding-top: 70px;
 
 .portal-header {
 display: flex;
+width: 1200px;
 height: 300px;
 flex-direction: column;
 justify-content: center;
