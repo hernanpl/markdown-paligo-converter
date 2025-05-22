@@ -634,6 +634,7 @@ flex-shrink: 0;
   display: block;
   padding: 0;
   max-width: unset;
+  margin-bottom: 0;
 }
 
 /* Style for the subtext below the welcome heading */
