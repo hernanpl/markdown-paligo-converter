@@ -620,13 +620,33 @@ flex-shrink: 0;
   width: auto;
 }
 
+/* Style for the welcome heading */
 .portal-header h1 {
-  background-color: rgb(0 0 0 / 30%);
-  border-radius: var(--nx-border-radius);
-  color: #fff;
-  display: inline-block;
-  padding: var(--nx-spacing-3x);
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: "Open Sans", sans-serif;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 48px;
+  background-color: unset; /* remove previous styling */
+  border-radius: unset;
+  display: block;
+  padding: 0;
   max-width: unset;
+}
+
+/* Style for the subtext below the welcome heading */
+.portal-header .welcome-subtext {
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  margin-top: 8px;
+  text-align: center;
 }
 
 .portal-header::after {
