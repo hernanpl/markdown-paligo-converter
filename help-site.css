@@ -645,7 +645,7 @@ flex-shrink: 0;
   font-style: normal;
   font-weight: 400;
   line-height: 21px;
-  margin-top: 8px;
+  margin-top: 0px;
   text-align: center;
 }
 
@@ -655,9 +655,7 @@ flex-shrink: 0;
 }
 
 .portal-header .search-page-link {
-    margin-top: 0;
-    font-size: 1.4em;
-    font-weight: 800;
+    display: none;
 }
 
 .search-page .portal-header {
