@@ -15,13 +15,29 @@ $(document).ready(function () {
 	});
 });
 
-function setWelcomeText(){
-    var welcomeTextDict = { "en" : "Welcome to Sonatype Help"};
+function setWelcomeText() {
+    var welcomeTextDict = {
+        "en": {
+            title: "Welcome to the Sonatype Help Center",
+            subtext: "Whether you're setting up, scaling up, or just need a quick answer, we've got you covered."
+        }
+    };
+
     for (var key in welcomeTextDict) {
-        var element = $("header.portal-header[data-portal-language=" + key +"] h1");
-        element.text(welcomeTextDict[key])
+        var header = $("header.portal-header[data-portal-language=" + key + "]");
+        var h1 = header.find("h1");
+        
+        // Set the main welcome text
+        h1.text(welcomeTextDict[key].title);
+
+        // Check if subtext already exists to avoid duplicates
+        if (header.find(".welcome-subtext").length === 0) {
+            var subtext = $("<p class='welcome-subtext'></p>").text(welcomeTextDict[key].subtext);
+            h1.after(subtext);
+        }
     }
 }
+
 
 function addMySonatypeLink(){
     var mySonatypeLink = '<a class="my-sonatype-link" tabindex="0" href = "https://my.sonatype.com"><img src="https://help.sonatype.com/en/image/UUID-fa27c254-fe39-b491-1a9b-92871041e611.png" alt="My Sonatype Platform Portal Link"/></a>';
