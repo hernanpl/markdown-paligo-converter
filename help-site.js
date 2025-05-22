@@ -40,7 +40,7 @@ function setWelcomeText() {
 
 
 function addMySonatypeLink(){
-    var mySonatypeLink = '<a class="my-sonatype-link" tabindex="0" href = "https://my.sonatype.com"><img src="https://help-test.sonatype.com/en/image/UUID-fa27c254-fe39-b491-1a9b-92871041e611.png" alt="My Sonatype Platform Portal Link"/></a>';
+    var mySonatypeLink = '<a class="my-sonatype-link" tabindex="0" href = "https://my.sonatype.com"><img src="https://help.sonatype.com/en/image/uuid-edcdb8d2-67c9-0d02-e329-d42f6c41e6f1.png" alt="My Sonatype Platform Portal Link"/></a>';
     $('.navbar-header').append(mySonatypeLink);
 }
 
