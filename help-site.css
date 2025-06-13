@@ -1538,9 +1538,10 @@ ul.nexuslist li.nexus {
   }
 
   .navbar-brand {
-    grid-area: logo;
-    height: auto;
-    padding: 14px 15px;
+   grid-area: logo;
+   padding: 0; /* Remove the original 14px 15px padding */
+   display: flex;
+   align-items: center; /* Vertically center logo */
   }
 
 .navbar-brand .logo {
@@ -1548,6 +1549,7 @@ ul.nexuslist li.nexus {
   width: auto !important;
   margin: 0;
   display: block;
+  vertical-align: middle;
 }
 
   .site-sidebar {
