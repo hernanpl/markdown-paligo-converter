@@ -37,14 +37,12 @@ html {
 }
 
 .logo-link  .logo {
-  height: 100%;
-  max-height: 24px;
+  height: 24px;
   width: auto;
 }
   
 .site-header .logo {
-  height: 100%;
-  max-height: 24px;
+  height: 24px;
   width: auto;
 }
 
