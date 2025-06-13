@@ -1444,7 +1444,15 @@ ul.nexuslist li.nexus {
   .pager, .site-footer, main article {
     margin-left: 0;
   }
-
+	
+@media (width >= 1200px) {
+  .navbar-brand .logo {
+    height: 24px !important;
+    width: auto !important;
+    display: block;
+    margin: 0;
+  }
+}
    .portal-publications .inner-row::before {
      content: none !important;
      display: none !important;
