@@ -37,13 +37,13 @@ html {
 }
 
 .logo-link  .logo {
-  height: 24px !important;
-  width: auto !important;
+  height: 24px;
+  width: auto;
 }
   
 .site-header .logo {
-  height: 24px !important;
-  width: auto !important;
+  height: 24px;
+  width: auto;
 }
 
 /* Top Navigation */
@@ -1535,9 +1535,12 @@ ul.nexuslist li.nexus {
     padding: 14px 15px;
   }
 
-  .navbar-brand .logo {
-    margin: 0;
-  }
+.navbar-brand .logo {
+  height: 24px !important;
+  width: auto !important;
+  margin: 0;
+  display: block;
+}
 
   .site-sidebar {
     display: none;
