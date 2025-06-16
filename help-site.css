@@ -1453,12 +1453,6 @@ ul.nexuslist li.nexus {
     margin: 0;
   }
 }
-.navbar-brand {
-  padding: 0;
-  display: flex;
-  align-items: center;
-}
-	
    .portal-publications .inner-row::before {
      content: none !important;
      display: none !important;
@@ -1508,20 +1502,6 @@ ul.nexuslist li.nexus {
   .navbar-collapse.collapse {
     display: none!important;
   }
-	
-@media (width <= 1025px) {
-  .navbar-brand .logo {
-    height: 24px !important;
-    width: auto !important;
-    display: block;
-    margin: 0;
-  }
-	
-.navbar-brand {
-  padding: 0;
-  display: flex;
-  align-items: center;
-}
 
   .my-sonatype-link {
     display: none;
@@ -1563,6 +1543,14 @@ ul.nexuslist li.nexus {
    display: flex;
    align-items: center; /* Vertically center logo */
   }
+
+.navbar-brand .logo {
+  height: 24px !important;
+  width: auto !important;
+  margin: 0;
+  display: block;
+  vertical-align: middle;
+}
 
   .site-sidebar {
     display: none;
