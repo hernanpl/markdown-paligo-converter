@@ -263,5 +263,3 @@ $(document).ready(function () {
     }
   });
 });
-
-
