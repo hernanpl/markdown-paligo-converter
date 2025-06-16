@@ -82,10 +82,9 @@ html {
 
 .navbar-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 0 var(--nx-spacing-6x);
-  height: 64px;
+  float: unset;
+  padding: 2.5px  var(--nx-spacing-8x);
 }
 
 .navbar-header::before, .navbar-header::after {
@@ -678,15 +677,6 @@ flex-shrink: 0;
 
 .navbar-brand {
   padding: var(--nx-spacing-3x) 0 0 0;
-  display: flex;
-  align-items: center;
-}
-
-.navbar-brand .logo {
-  height: 24px !important;
-  width: auto !important;
-  display: block;
-  margin: 0;
 }
 
 .portal-publications {
@@ -1519,14 +1509,15 @@ ul.nexuslist li.nexus {
     display: none!important;
   }
 	
+@media (width <= 1025px) {
   .navbar-brand .logo {
     height: 24px !important;
     width: auto !important;
     display: block;
     margin: 0;
-  	
+  }
+	
 .navbar-brand {
-  grid-area: logo;
   padding: 0;
   display: flex;
   align-items: center;
@@ -1564,6 +1555,13 @@ ul.nexuslist li.nexus {
     grid-area: hamburger;
     padding: 0 0 0 var(--nx-spacing-3x);
     width: 48px;
+  }
+
+  .navbar-brand {
+   grid-area: logo;
+   padding: 0; /* Remove the original 14px 15px padding */
+   display: flex;
+   align-items: center; /* Vertically center logo */
   }
 
   .site-sidebar {
