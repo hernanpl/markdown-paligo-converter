@@ -37,14 +37,12 @@ html {
 }
 
 .logo-link  .logo {
-  height: 100%;
-  max-height: 35px;
+  height: 24px;
   width: auto;
 }
   
 .site-header .logo {
-  height: 100%;
-  max-height: 35px;
+  height: 24px;
   width: auto;
 }
 
@@ -596,7 +594,15 @@ padding-top: 70px;
 }
 
 .portal-header {
-  height: 340px;
+display: flex;
+width: 100%;
+padding: 0 var(--nx-spacing-6x);
+height: 340px;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 24px;
+flex-shrink: 0;
 }
 
 .portal-header-navbar + .inner {
@@ -614,13 +620,34 @@ padding-top: 70px;
   width: auto;
 }
 
+/* Style for the welcome heading */
 .portal-header h1 {
-  background-color: rgb(0 0 0 / 30%);
-  border-radius: var(--nx-border-radius);
-  color: #fff;
-  display: inline-block;
-  padding: var(--nx-spacing-3x);
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: "Open Sans", sans-serif;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 48px;
+  background-color: unset; /* remove previous styling */
+  border-radius: unset;
+  display: block;
+  padding: 0;
   max-width: unset;
+  margin-bottom: 0;
+}
+
+/* Style for the subtext below the welcome heading */
+.portal-header .welcome-subtext {
+  color: #000;
+  font-feature-settings: 'liga' off, 'clig' off;
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  margin-top: 0px;
+  text-align: center;
 }
 
 .portal-header::after {
@@ -629,9 +656,7 @@ padding-top: 70px;
 }
 
 .portal-header .search-page-link {
-    margin-top: 0;
-    font-size: 1.4em;
-    font-weight: 800;
+    display: none;
 }
 
 .search-page .portal-header {
@@ -1419,7 +1444,15 @@ ul.nexuslist li.nexus {
   .pager, .site-footer, main article {
     margin-left: 0;
   }
-
+	
+@media (width >= 1200px) {
+  .navbar-brand .logo {
+    height: 24px !important;
+    width: auto !important;
+    display: block;
+    margin: 0;
+  }
+}
    .portal-publications .inner-row::before {
      content: none !important;
      display: none !important;
@@ -1505,14 +1538,19 @@ ul.nexuslist li.nexus {
   }
 
   .navbar-brand {
-    grid-area: logo;
-    height: auto;
-    padding: 14px 15px;
+   grid-area: logo;
+   padding: 0; /* Remove the original 14px 15px padding */
+   display: flex;
+   align-items: center; /* Vertically center logo */
   }
 
-  .navbar-brand .logo {
-    margin: 0;
-  }
+.navbar-brand .logo {
+  height: 24px !important;
+  width: auto !important;
+  margin: 0;
+  display: block;
+  vertical-align: middle;
+}
 
   .site-sidebar {
     display: none;
