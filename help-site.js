@@ -263,3 +263,35 @@ $(document).ready(function () {
     }
   });
 });
+
+// Added temporary Paligo fix to handle spaces for TOC links in the Swagger embed JS
+function normalizeSwaggerLinks() {
+    try {
+        const targetNode = document.getElementById('swagger-ui');
+        if (!targetNode) return;
+
+        const observer = new MutationObserver(function (mutationsList, observer) {
+            const anchors = document.querySelectorAll('a.swagger-subnav');
+            if (anchors.length) {
+                anchors.forEach(anchor => {
+                    const href = anchor.getAttribute('href');
+                    if (href && href.includes(' ')) {
+                        anchor.setAttribute('href', href.replace(/ /g, '_'));
+                    }
+                });
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(targetNode, {
+            childList: true,
+            subtree: true
+        });
+    } catch (e) {
+        console.error("normalizeSwaggerLinks error:", e);
+    }
+}
+
+window.addEventListener('load', function () {
+    normalizeSwaggerLinks();
+});
