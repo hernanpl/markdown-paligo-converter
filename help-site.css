@@ -1293,6 +1293,10 @@ table.image-viewport img.materialboxed.active {
   word-break: break-all;
 }
 
+.programlisting.nocopy {
+  padding: var(--nx-spacing-4x);
+}
+
 .programlisting.nocopy + button {
   display: none;
 }
