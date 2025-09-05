@@ -1293,6 +1293,10 @@ table.image-viewport img.materialboxed.active {
   word-break: break-all;
 }
 
+.programlisting.nocopy + button {
+  display: none;
+}
+
 .paligocode-wrapper .btn {
   top: 8px !important;
   right: -16px !important;
