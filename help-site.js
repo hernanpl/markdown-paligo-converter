@@ -292,6 +292,16 @@ function normalizeSwaggerLinks() {
     }
 }
 
+// --- Maintenance Alert Banner ---
+$(document).ready(function () {
+  const banner = document.createElement('div');
+  banner.id = 'maintenance-banner';
+  banner.innerHTML = `
+    <p>⚠️ Scheduled Maintenance: The Sonatype Help site will be unavailable on <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.</p>
+  `;
+  document.body.prepend(banner);
+});
+
 window.addEventListener('load', function () {
     normalizeSwaggerLinks();
 });
