@@ -2480,5 +2480,6 @@ ul.nexuslist li.nexus {
   font-weight: 500;
   border-bottom: 1px solid #e0b800;
   font-size: 0.95rem;
-  z-index: 1200;
+  position: relative; /* stays within header flow */
+  z-index: 2;          /* ensures it's above header content */
 }
