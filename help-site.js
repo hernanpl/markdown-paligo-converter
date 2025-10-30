@@ -301,14 +301,13 @@ $(document).ready(function () {
       <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.
     </p>
   `;
+  document.body.prepend(banner);
 
-  // Prefer inserting inside sticky header to prevent overlap
+  // Adjust header offset so it doesn’t overlap the banner
   const header = document.querySelector('.site-header');
   if (header) {
-    header.prepend(banner);
-  } else {
-    // fallback if .site-header isn't found (e.g., minimal templates)
-    document.body.prepend(banner);
+    const bannerHeight = banner.offsetHeight;
+    header.style.top = bannerHeight + 'px';
   }
 });
 
