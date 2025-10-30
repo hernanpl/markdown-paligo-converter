@@ -2473,10 +2473,6 @@ ul.nexuslist li.nexus {
 
 /* Maintenance Banner */
 #maintenance-banner {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
   background-color: #ffd966;
   color: #222;
   text-align: center;
@@ -2484,5 +2480,14 @@ ul.nexuslist li.nexus {
   font-weight: 500;
   border-bottom: 1px solid #e0b800;
   font-size: 0.95rem;
-  z-index: 1200; /* sits above the sticky header */
+  z-index: 2;
+  position: relative; /* allows banner to expand the header instead of overlapping */
 }
+
+.site-header {
+  height: auto !important; /* override the fixed 64px height */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
