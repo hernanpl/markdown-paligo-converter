@@ -292,22 +292,23 @@ function normalizeSwaggerLinks() {
     }
 }
 
-// --- Maintenance Alert Banner ---
+// --- Maintenance Alert Banner (inside sticky header, adjusts layout) ---
 $(document).ready(function () {
   const banner = document.createElement('div');
   banner.id = 'maintenance-banner';
   banner.innerHTML = `
     <p>⚠️ Scheduled Maintenance: The Sonatype Help site will be unavailable on 
-      <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.
-    </p>
+      <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.</p>
   `;
-  document.body.prepend(banner);
 
-  // Adjust header offset so it doesn’t overlap the banner
+  // Insert banner INSIDE the header so it becomes part of its layout
   const header = document.querySelector('.site-header');
   if (header) {
-    const bannerHeight = banner.offsetHeight;
-    header.style.top = bannerHeight + 'px';
+    header.insertBefore(banner, header.firstChild);
+    // Allow header height to expand to fit both banner + nav
+    header.style.height = 'auto';
+  } else {
+    document.body.prepend(banner);
   }
 });
 
