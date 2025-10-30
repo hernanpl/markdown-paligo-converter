@@ -297,9 +297,19 @@ $(document).ready(function () {
   const banner = document.createElement('div');
   banner.id = 'maintenance-banner';
   banner.innerHTML = `
-    <p>⚠️ Scheduled Maintenance: The Sonatype Help site will be unavailable on <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.</p>
+    <p>⚠️ Scheduled Maintenance: The Sonatype Help site will be unavailable on 
+      <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.
+    </p>
   `;
-  document.body.prepend(banner);
+
+  // Prefer inserting inside sticky header to prevent overlap
+  const header = document.querySelector('.site-header');
+  if (header) {
+    header.prepend(banner);
+  } else {
+    // fallback if .site-header isn't found (e.g., minimal templates)
+    document.body.prepend(banner);
+  }
 });
 
 window.addEventListener('load', function () {
