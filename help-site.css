@@ -2470,3 +2470,15 @@ ul.nexuslist li.nexus {
   line-height: 1.4;
   text-align: left;
 }
+
+/* Maintenance Banner */
+#maintenance-banner {
+  background-color: #ffd966;
+  color: #222;
+  text-align: center;
+  padding: 10px 15px;
+  font-weight: 500;
+  border-bottom: 1px solid #e0b800;
+  font-size: 0.95rem;
+  z-index: 1200;
+}
