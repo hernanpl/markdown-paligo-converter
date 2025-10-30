@@ -24,13 +24,21 @@ html {
   background-color: var(--nx-swatch-white);
   border-bottom: 1px solid var(--nx-swatch-indigo-80);
   display: block;
-  height: 64px;
   position: sticky;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1;
+  z-index: 1000;
+  height: auto !important; /* allow room for banner + nav */
 }
+
+/* Ensure navbar doesn't overlap the banner */
+.site-header .navbar-fixed-top {
+  position: relative !important;
+  top: 0 !important;
+  width: 100%;
+}
+
 
 .site-sidebar-header {
   display: none;
@@ -2483,11 +2491,3 @@ ul.nexuslist li.nexus {
   z-index: 2;
   position: relative; /* allows banner to expand the header instead of overlapping */
 }
-
-.site-header {
-  height: auto !important; /* override the fixed 64px height */
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
