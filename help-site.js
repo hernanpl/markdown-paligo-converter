@@ -297,8 +297,8 @@ $(document).ready(function () {
   const banner = document.createElement('div');
   banner.id = 'maintenance-banner';
   banner.innerHTML = `
-    <p>⚠️ Scheduled Maintenance: The Sonatype Help site will be unavailable on 
-      <strong>Nov 2, 2025, from 02:00–04:00 UTC</strong>.</p>
+    <p>⚠️ Scheduled maintenance is planned from Nov 7th, 8 pm EST to Nov 11th, 5 pm EST, 
+	and may result in a degraded experience limited to Enterprise Reporting and your my.sonatype.com account.</p>
   `;
 
   // Insert banner INSIDE the header so it becomes part of its layout
