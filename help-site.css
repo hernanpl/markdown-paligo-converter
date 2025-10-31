@@ -2484,10 +2484,11 @@ ul.nexuslist li.nexus {
   background-color: #ffd966;
   color: #222;
   text-align: center;
-  padding: 10px 15px;
+  padding: 4px 10px; /* much less padding */
   font-weight: 500;
   border-bottom: 1px solid #e0b800;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
   z-index: 2;
-  position: relative; /* allows banner to expand the header instead of overlapping */
+  position: relative; /* stays in header flow */
 }
