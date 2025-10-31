@@ -39,6 +39,12 @@ html {
   width: 100%;
 }
 
+/* Keep header height tight by removing any default margins inside */
+.site-header .navbar,
+.site-header .navbar-container {
+  margin: 0;
+  padding: 0;
+}
 
 .site-sidebar-header {
   display: none;
