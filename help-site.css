@@ -2486,15 +2486,24 @@ ul.nexuslist li.nexus {
 }
 
 /* Maintenance Banner */
+/* Maintenance Banner */
 #maintenance-banner {
   background-color: #ffd966;
   color: #222;
   text-align: center;
-  padding: 4px 10px; /* much less padding */
+  display: flex;                  /* enables vertical centering */
+  justify-content: center;        /* horizontally centers text */
+  align-items: center;            /* vertically centers text */
+  padding: 4px 10px;              /* compact padding */
   font-weight: 500;
   border-bottom: 1px solid #e0b800;
   font-size: 0.9rem;
   line-height: 1.4;
   z-index: 2;
-  position: relative; /* stays in header flow */
+  position: relative;             /* stays within header layout */
 }
+
+#maintenance-banner p {
+  margin: 0;                      /* removes default paragraph spacing */
+}
+
