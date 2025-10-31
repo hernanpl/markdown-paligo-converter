@@ -2486,24 +2486,22 @@ ul.nexuslist li.nexus {
 }
 
 /* Maintenance Banner */
-/* Maintenance Banner */
 #maintenance-banner {
-  background-color: #ffd966;
+  background-color: #fff3b0;       /* lighter yellow */
   color: #222;
   text-align: center;
-  display: flex;                  /* enables vertical centering */
-  justify-content: center;        /* horizontally centers text */
-  align-items: center;            /* vertically centers text */
-  padding: 4px 10px;              /* compact padding */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 12px;              /* slightly taller, still compact */
   font-weight: 500;
-  border-bottom: 1px solid #e0b800;
+  border-bottom: 1px solid #e0c44a; /* softened border tone */
   font-size: 0.9rem;
   line-height: 1.4;
   z-index: 2;
-  position: relative;             /* stays within header layout */
+  position: relative;
 }
 
 #maintenance-banner p {
-  margin: 0;                      /* removes default paragraph spacing */
+  margin: 0;
 }
-
