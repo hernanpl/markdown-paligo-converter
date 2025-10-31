@@ -24,12 +24,26 @@ html {
   background-color: var(--nx-swatch-white);
   border-bottom: 1px solid var(--nx-swatch-indigo-80);
   display: block;
-  height: 64px;
   position: sticky;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1;
+  z-index: 1000;
+  height: auto !important; /* allow room for banner + nav */
+}
+
+/* Ensure navbar doesn't overlap the banner */
+.site-header .navbar-fixed-top {
+  position: relative !important;
+  top: 0 !important;
+  width: 100%;
+}
+
+/* Keep header height tight by removing any default margins inside */
+.site-header .navbar,
+.site-header .navbar-container {
+  margin: 0;
+  padding: 0;
 }
 
 .site-sidebar-header {
@@ -2469,4 +2483,25 @@ ul.nexuslist li.nexus {
   margin: 0;
   line-height: 1.4;
   text-align: left;
+}
+
+/* Maintenance Banner */
+#maintenance-banner {
+  background-color: #fff3b0;       /* lighter yellow */
+  color: #222;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 12px;              /* slightly taller, still compact */
+  font-weight: 500;
+  border-bottom: 1px solid #e0c44a; /* softened border tone */
+  font-size: 0.9rem;
+  line-height: 1.4;
+  z-index: 2;
+  position: relative;
+}
+
+#maintenance-banner p {
+  margin: 0;
 }
