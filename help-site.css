@@ -2486,7 +2486,7 @@ ul.nexuslist li.nexus {
 }
 
 /* Maintenance Banner */
-#maintenance-banner {
+/* #maintenance-banner {
   background-color: #fff3b0;       /* lighter yellow */
   color: #222;
   text-align: center;
@@ -2500,8 +2500,8 @@ ul.nexuslist li.nexus {
   line-height: 1.4;
   z-index: 2;
   position: relative;
-}
+} */
 
-#maintenance-banner p {
+/* #maintenance-banner p {
   margin: 0;
-}
+} */

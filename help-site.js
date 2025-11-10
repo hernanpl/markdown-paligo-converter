@@ -293,6 +293,7 @@ function normalizeSwaggerLinks() {
 }
 
 // --- Maintenance Alert Banner (inside sticky header, adjusts layout) ---
+/*
 $(document).ready(function () {
   const banner = document.createElement('div');
   banner.id = 'maintenance-banner';
@@ -300,8 +301,9 @@ $(document).ready(function () {
     <p>⚠️ Scheduled maintenance is planned from Nov 7th, 8 pm EST to Nov 11th, 5 pm EST, 
 	and may result in a degraded experience limited to Enterprise Reporting and your my.sonatype.com account.</p>
   `;
-
+*/
   // Insert banner INSIDE the header so it becomes part of its layout
+/*
   const header = document.querySelector('.site-header');
   if (header) {
     header.insertBefore(banner, header.firstChild);
@@ -311,6 +313,7 @@ $(document).ready(function () {
     document.body.prepend(banner);
   }
 });
+*/
 
 window.addEventListener('load', function () {
     normalizeSwaggerLinks();
