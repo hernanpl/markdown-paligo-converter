@@ -1,0 +1,27 @@
+{
+  "name": "markdown-to-paligo",
+  "version": "1.0.0",
+  "description": "Web-based tool to convert Google Docs Markdown to Paligo-ready DocBook 5.0 XML",
+  "type": "module",
+  "main": "converter.js",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "convert": "node converter.js",
+    "test": "node test-converter.js"
+  },
+  "keywords": [
+    "markdown",
+    "docbook",
+    "paligo",
+    "converter",
+    "documentation",
+    "technical-writing",
+    "google-docs"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR-USERNAME/markdown-to-paligo.git"
+  }
+}

@@ -1,0 +1,202 @@
+# Markdown to Paligo DocBook Converter
+
+A web-based tool that converts Google Docs exported Markdown to Paligo-ready DocBook 5.0 XML format. Perfect for technical documentation teams working with Paligo CMS.
+
+## 🌐 Web Application (Recommended)
+
+**For Sonatype teams:** `https://sonatype.github.io/paligo-files/markdown-converter/`
+
+**Or deploy your own:** `https://[your-username].github.io/[repository-name]/`
+
+No installation required - runs entirely in your browser!
+
+### Features
+
+- 🚀 **Browser-Based**: No server or installation required
+- ✅ **Paligo-Compatible**: Generates DocBook 5.0 XML with Paligo-specific namespaces
+- 🖼️ **Image Placeholders**: Automatically replaces images with `[Image 1]`, `[Image 2]`
+- 📋 **One-Click Copy**: Copy to clipboard or download the XML
+- 📤 **Drag & Drop**: Upload files or paste content directly
+
+### Quick Usage
+
+1. **Export from Google Docs** → File → Download → Markdown (.md)
+2. **Visit the web app** → Drag and drop or paste your Markdown
+3. **Click Convert** → Copy or download the DocBook XML
+4. **Paste into Paligo** → Manually replace image placeholders
+
+## 🖥️ Command-Line Tools (Optional)
+
+For batch processing or automation, use the CLI converters:
+
+### Python CLI (Requires Pandoc)
+
+```bash
+# Install Pandoc first
+brew install pandoc  # macOS
+# or visit https://pandoc.org/installing.html
+
+# Convert
+python3 md_to_paligo.py input.md output.xml
+```
+
+### Node.js CLI
+
+```bash
+node converter.js input.md output.xml
+```
+
+## What Gets Converted
+
+| Markdown Element | DocBook Output |
+|-----------------|----------------|
+| H1 (# Title) | Document `<title>` in `<section>` root |
+| H2-H6 | `<bridgehead>` elements |
+| **Bold** | `<emphasis role="strong">` |
+| *Italic* | `<emphasis>` |
+| `code` | `<code>` |
+| [Links](url) | `<link xlink:href="...">` |
+| Lists | `<orderedlist>` / `<itemizedlist>` |
+| Tables | `<informaltable>` with `<tr>`, `<td>`, `<th>` |
+| Code blocks | `<programlisting>` |
+| Images | `<para>[Image N]</para>` placeholders |
+
+## 🚀 Deploying to GitHub Pages
+
+### For Sonatype Teams
+
+To deploy to the existing `sonatype/paligo-files` repository:
+
+**Quick Method:**
+```bash
+# Clone the repo
+git clone https://github.com/sonatype/paligo-files.git
+
+# Run the automated copy script
+./copy-to-sonatype-repo.sh ~/path/to/paligo-files
+
+# Commit and push
+cd ~/path/to/paligo-files
+git add markdown-converter/
+git commit -m "Add Markdown to Paligo converter"
+git push origin main
+```
+
+**See detailed instructions:** `SONATYPE-DEPLOYMENT.md`
+
+The app will be live at: `https://sonatype.github.io/paligo-files/markdown-converter/`
+
+---
+
+### Deploy Your Own Instance (5 minutes)
+
+1. **Initialize Git repository** (if not already done):
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: Markdown to Paligo converter"
+   ```
+
+2. **Create GitHub repository**:
+   - Go to https://github.com/new
+   - Create a new repository (e.g., `markdown-to-paligo`)
+   - Don't initialize with README
+
+3. **Push to GitHub**:
+   ```bash
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+4. **Enable GitHub Pages**:
+   - Go to your repository on GitHub
+   - Click "Settings" → "Pages"
+   - Under "Source", select "Deploy from a branch"
+   - Select branch: `main` and folder: `/ (root)`
+   - Click "Save"
+
+5. **Access your app** (wait 1-2 minutes):
+   - Visit: `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`
+
+### Alternative: Automated Deployment
+
+The repository includes a GitHub Actions workflow for automatic deployment:
+
+1. Go to Settings → Actions → General
+2. Under "Workflow permissions", select "Read and write permissions"
+3. Go to Settings → Pages → Source → Select "GitHub Actions"
+4. Push to trigger deployment: `git push`
+
+## 🧪 Local Testing
+
+Test the web app locally before deploying:
+
+```bash
+# Using Python
+python3 -m http.server 8000
+
+# Using Node.js
+npx http-server
+
+# Using VS Code
+# Install "Live Server" extension and click "Go Live"
+```
+
+Then open `http://localhost:8000` in your browser.
+
+## 📁 File Structure
+
+```
+.
+├── index.html          # Web application UI
+├── app.js              # Converter logic and UI interactions
+├── md_to_paligo.py     # Python CLI converter (uses Pandoc)
+├── converter.js        # Node.js CLI converter
+├── .github/
+│   └── workflows/
+│       └── deploy.yml  # GitHub Actions deployment workflow
+└── README.md           # This file
+```
+
+## Technical Details
+
+### Paligo XML Structure
+
+The converter generates XML with:
+- `<section>` as root element (not `<article>`)
+- Proper namespaces: `docbook`, `xlink`, `xinfo`
+- UUID-based resource identifiers
+- `xml:id` attributes generated from titles
+- `xinfo:resource-type="component"`
+
+### Image Handling
+
+Since the web app runs client-side, all image references are replaced with numbered placeholders like `[Image 1]`, `[Image 2]`. Technical writers can manually insert actual images in Paligo.
+
+### Table Format
+
+Tables use Paligo's preferred HTML-style format:
+- `<tr>` instead of `<row>`
+- `<td>` and `<th>` instead of `<entry>`
+- Each cell contains a `<para>` element
+
+## Browser Support
+
+- Chrome/Edge 90+
+- Firefox 88+
+- Safari 14+
+
+All modern browsers with JavaScript enabled.
+
+## Support
+
+For issues or questions, please open an issue on GitHub.
+
+## License
+
+MIT License - free to use and modify for your team's needs.
+
+---
+
+Built for technical documentation teams ❤️
