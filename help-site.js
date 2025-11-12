@@ -51,6 +51,7 @@ $(document).ready(function (){
     }
 });
 
+/*
 $(document).ready(function () {
   var cloneIcon = "https://help.sonatype.com/en/image/uuid-7d392c3e-8849-4102-be20-2b22c2e645c0.png";
   var cloneLink = "https://open-docs.neuvector.com/";
@@ -73,6 +74,7 @@ $(document).ready(function () {
 
   $original.after($clone);
 });
+*/
 
 function addSearch() {
     $("#aa-search-input, .aa-search-input").keyup(function () {
