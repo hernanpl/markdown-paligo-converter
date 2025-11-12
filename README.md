@@ -1,2 +1,1 @@
-# paligo-files
-Files for Paligo help formatting
+# Paligo Documentation Tools
