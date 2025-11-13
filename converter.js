@@ -248,7 +248,11 @@ ${indent}  <title>${cleanTitle}</title>
     });
 
     // Handle links [text](url) - capture before escaping
+    // Skip base64 data:image URLs from Google Docs
     result = result.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, (match, text, url) => {
+      if (url.startsWith('data:image/')) {
+        return ''; // Skip base64 image URLs
+      }
       return `§§§LINK§${url}§${text}§§§`;
     });
 
