@@ -159,6 +159,53 @@ class MarkdownToDocBookConverter {
         continue;
       }
 
+      // Handle admonitions (Note: and Warning:)
+      const admonitionMatch = trimmedLine.match(/^\*\*(Note|Warning):\s*(.+?)\*\*$/);
+      if (admonitionMatch) {
+        const [, admonType, title] = admonitionMatch;
+        const admonitionContent = [];
+        i++; // Move past the title line
+
+        // Collect following paragraphs as part of the admonition
+        while (i < lines.length) {
+          const nextLine = lines[i].trim();
+
+          // Stop if we hit an empty line followed by non-content
+          if (nextLine === '') {
+            if (i + 1 < lines.length) {
+              const followingLine = lines[i + 1].trim();
+              // Check if next content is a new block element
+              if (followingLine.startsWith('#') ||
+                  followingLine.startsWith('**Note:') ||
+                  followingLine.startsWith('**Warning:') ||
+                  followingLine.startsWith('|') ||
+                  followingLine.startsWith('```') ||
+                  followingLine.match(/^(\s*)([*\-]|\d+\.)\s+/)) {
+                break;
+              }
+            }
+            i++;
+            continue;
+          }
+
+          // Stop if we hit a new block element
+          if (nextLine.startsWith('#') ||
+              nextLine.startsWith('**Note:') ||
+              nextLine.startsWith('**Warning:') ||
+              nextLine.startsWith('|') ||
+              nextLine.startsWith('```') ||
+              nextLine.match(/^(\s*)([*\-]|\d+\.)\s+/)) {
+            break;
+          }
+
+          admonitionContent.push(nextLine);
+          i++;
+        }
+
+        xml += this.generateAdmonition(admonType.toLowerCase(), title, admonitionContent);
+        continue;
+      }
+
       // Handle paragraphs and inline formatting
       if (trimmedLine !== '') {
         xml += this.generateParagraph(trimmedLine);
@@ -323,6 +370,31 @@ ${indent}  <title>${cleanTitle}</title>
     }
 
     xml += `  </${listTag}>
+
+`;
+
+    return xml;
+  }
+
+  generateAdmonition(admonType, title, content) {
+    // Generate unique ID for the admonition
+    const admonId = admonType + '-id' + Math.random().toString().slice(2, 17);
+    const processedTitle = this.processInlineFormatting(title);
+
+    let xml = `  <${admonType} xml:id="${admonId}">
+    <title><emphasis role="strong">${processedTitle}</emphasis>﻿</title>
+`;
+
+    // Process content paragraphs
+    for (const paragraph of content) {
+      if (paragraph.trim() !== '') {
+        const processedContent = this.processInlineFormatting(paragraph);
+        xml += `    <para>${processedContent}﻿</para>
+`;
+      }
+    }
+
+    xml += `  </${admonType}>
 
 `;
 

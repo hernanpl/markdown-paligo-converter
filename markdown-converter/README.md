@@ -17,14 +17,15 @@ No installation required - runs entirely in your browser!
 - ✅ **Paligo-Compatible**: Generates DocBook 5.0 XML with Paligo-specific namespaces
 - 🖼️ **Image Placeholders**: Automatically replaces images with `[Image 1]`, `[Image 2]`
 - 🧹 **Base64 Filtering**: Removes bloated base64 image data from Google Docs exports
+- 📝 **Admonitions**: Converts `**Note:**` and `**Warning:**` to proper DocBook elements
 - 📋 **One-Click Copy**: Copy to clipboard or download the XML
 - 📤 **Drag & Drop**: Upload files or paste content directly
 
 ### Quick Usage
 
 1. **Export from Google Docs** → File → Download → Markdown (.md)
-2. **Visit the web app** → Drag and drop your Markdown file
-3. **Done!** → XML appears instantly - copy or download
+2. **Visit the web app** → Drag and drop or paste your Markdown
+3. **Click Convert** → Copy or download the DocBook XML
 4. **Paste into Paligo** → Manually replace image placeholders
 
 ## 🖥️ Command-Line Tools (Optional)
@@ -56,7 +57,7 @@ node converter.js input.md output.xml
 | Subsequent H1s | Top-level `<section>` elements |
 | H2 | `<section>` (nested under H1) |
 | H3-H6 | `<section>` (nested appropriately) |
-| **Bold** | `<emphasis role="bold">` |
+| **Bold** | `<emphasis role="strong">` |
 | *Italic* | `<emphasis>` |
 | `code` | `<code>` |
 | [Links](url) | `<link xlink:href="...">` |
@@ -64,6 +65,8 @@ node converter.js input.md output.xml
 | Lists (1. 2. 3.) | `<orderedlist>` with `<listitem>` |
 | Tables | `<table>` with `<tgroup>`, `<thead>`, `<tbody>` |
 | Code blocks (```) | `<programlisting>` |
+| **Note: Title** | `<note>` with `<title>` and `<para>` |
+| **Warning: Title** | `<warning>` with `<title>` and `<para>` |
 | Images | `[Image N]` text placeholders |
 | Base64 image data | Automatically filtered out |
 
@@ -75,6 +78,37 @@ The converter intelligently handles H1 headings:
 - **H2-H6**: Create nested sections based on hierarchy
 
 This ensures proper DocBook structure while maintaining your document organization.
+
+### Admonitions (Notes and Warnings)
+
+The converter recognizes special admonition patterns from Google Docs:
+
+**Format:**
+```markdown
+**Note: Your Title Here**
+Content paragraph for the note goes here. You can have multiple sentences.
+
+**Warning: Important Warning Title**
+Warning content goes here. Always back up your files!
+```
+
+**Output:**
+```xml
+<note xml:id="note-id123456">
+  <title><emphasis role="strong">Your Title Here</emphasis></title>
+  <para>Content paragraph for the note goes here...</para>
+</note>
+
+<warning xml:id="warning-id789012">
+  <title><emphasis role="strong">Important Warning Title</emphasis></title>
+  <para>Warning content goes here. Always back up your files!</para>
+</warning>
+```
+
+**Requirements:**
+- Title must be on its own line in the format `**Note: Title**` or `**Warning: Title**`
+- Content paragraphs follow immediately after the title
+- Admonition ends when a blank line is followed by another block element (heading, list, table, etc.)
 
 ## 🚀 Deploying to GitHub Pages
 

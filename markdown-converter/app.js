@@ -22,6 +22,11 @@ function generateTableId() {
     return 'table-' + Math.random().toString(16).slice(2, 14);
 }
 
+// Generate unique admonition ID
+function generateAdmonitionId(type) {
+    return type + '-id' + Math.random().toString().slice(2, 17);
+}
+
 // Escape XML special characters
 function escapeXml(text) {
     if (!text) return '';
@@ -260,6 +265,58 @@ function parseMarkdownStructure(markdown) {
             continue;
         }
 
+        // Handle admonitions (Note: and Warning:)
+        const admonitionMatch = trimmed.match(/^\*\*(Note|Warning):\s*(.+?)\*\*$/);
+        if (admonitionMatch) {
+            const [, admonType, title] = admonitionMatch;
+            const admonitionContent = [];
+            i++; // Move past the title line
+
+            // Collect following paragraphs as part of the admonition
+            while (i < lines.length) {
+                const nextLine = lines[i].trim();
+
+                // Stop if we hit an empty line followed by non-content
+                if (nextLine === '') {
+                    if (i + 1 < lines.length) {
+                        const followingLine = lines[i + 1].trim();
+                        // Check if next content is a new block element
+                        if (followingLine.startsWith('#') ||
+                            followingLine.startsWith('**Note:') ||
+                            followingLine.startsWith('**Warning:') ||
+                            followingLine.startsWith('|') ||
+                            followingLine.startsWith('```') ||
+                            followingLine.match(/^(\s*)([*\-]|\d+\.)\s+/)) {
+                            break;
+                        }
+                    }
+                    i++;
+                    continue;
+                }
+
+                // Stop if we hit a new block element
+                if (nextLine.startsWith('#') ||
+                    nextLine.startsWith('**Note:') ||
+                    nextLine.startsWith('**Warning:') ||
+                    nextLine.startsWith('|') ||
+                    nextLine.startsWith('```') ||
+                    nextLine.match(/^(\s*)([*\-]|\d+\.)\s+/)) {
+                    break;
+                }
+
+                admonitionContent.push(nextLine);
+                i++;
+            }
+
+            blocks.push({
+                type: 'admonition',
+                admonType: admonType.toLowerCase(),
+                title: title,
+                content: admonitionContent
+            });
+            continue;
+        }
+
         // Handle paragraphs
         if (trimmed !== '') {
             blocks.push({ type: 'para', content: trimmed });
@@ -333,6 +390,9 @@ function blocksToXml(blocks) {
         } else if (block.type === 'image') {
             const indent = '  '.repeat(sectionStack.length + 1);
             xml += `${indent}<para>${block.placeholder}</para>\n\n`;
+        } else if (block.type === 'admonition') {
+            const indent = '  '.repeat(sectionStack.length + 1);
+            xml += convertAdmonition(block, indent);
         }
     }
 
@@ -374,6 +434,26 @@ function convertList(items, indent = '  ') {
     }
 
     xml += `${indent}</${listType}>\n\n`;
+    return xml;
+}
+
+// Convert admonition to DocBook format
+function convertAdmonition(admonition, indent = '  ') {
+    const admonId = generateAdmonitionId(admonition.admonType);
+    const title = processInlineFormatting(admonition.title);
+
+    let xml = `${indent}<${admonition.admonType} xml:id="${admonId}">\n`;
+    xml += `${indent}  <title><emphasis role="strong">${title}</emphasis>﻿</title>\n`;
+
+    // Process content paragraphs
+    for (const paragraph of admonition.content) {
+        if (paragraph.trim() !== '') {
+            const content = processInlineFormatting(paragraph);
+            xml += `${indent}  <para>${content}﻿</para>\n`;
+        }
+    }
+
+    xml += `${indent}</${admonition.admonType}>\n\n`;
     return xml;
 }
 
