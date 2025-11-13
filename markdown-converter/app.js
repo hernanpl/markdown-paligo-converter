@@ -1,6 +1,6 @@
 /**
  * Markdown to Paligo DocBook Converter - Web Application
- * Client-side conversion with no server required
+ * Client-side conversion with nested sections for headings
  */
 
 // Generate UUID for Paligo resources
@@ -10,6 +10,11 @@ function generateUUID() {
         const v = c === 'x' ? r : (r & 0x3 | 0x8);
         return v.toString(16);
     });
+}
+
+// Generate unique section ID
+function generateSectionId() {
+    return 'section-id' + Math.random().toString().slice(2, 17);
 }
 
 // Generate unique table ID
@@ -28,13 +33,18 @@ function escapeXml(text) {
         .replace(/'/g, '&apos;');
 }
 
-// Generate Paligo-compatible section header
-function generatePaligoHeader(title) {
-    const sectionId = `UUID-${generateUUID()}`;
-    const xmlId = title
+// Generate XML ID from title
+function generateXmlId(title) {
+    return title
         .toLowerCase()
         .replace(/[().']/g, '')
         .replace(/\s+/g, '-');
+}
+
+// Generate Paligo-compatible section header
+function generatePaligoHeader(title) {
+    const sectionId = `UUID-${generateUUID()}`;
+    const xmlId = generateXmlId(title);
 
     return `<?xml version="1.0"?>
 <section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xinfo="http://ns.expertinfo.se/cms/xmlns/1.0" version="5.0" xml:lang="en" xml:id="${xmlId}" xinfo:resource="${sectionId}" xinfo:resource-type="component">
@@ -45,9 +55,18 @@ function generatePaligoHeader(title) {
 function processInlineFormatting(text) {
     let result = text;
 
+    // Skip base64 image data URLs (from Google Docs exports)
+    if (text.match(/^\[.+\]:\s*<data:image/) || text.match(/<data:image\/[^>]+base64,[^>]+>/)) {
+        return ''; // Ignore base64 image data lines
+    }
+
     // Handle links [text](url) - before XML escaping
+    // Skip base64 data URLs
     const links = [];
     result = result.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, linkText, url) => {
+        if (url.startsWith('data:image/')) {
+            return ''; // Skip base64 image URLs
+        }
         const placeholder = `§§§LINK${links.length}§§§`;
         links.push({ text: linkText, url: url });
         return placeholder;
@@ -116,28 +135,27 @@ function processInlineFormatting(text) {
     return result;
 }
 
-// Convert Markdown to Paligo DocBook
-function convertMarkdownToDocBook(markdown) {
+// Parse markdown into structured content blocks
+function parseMarkdownStructure(markdown) {
     const lines = markdown.split('\n');
+    const blocks = [];
+    let i = 0;
 
-    // Extract document title from first H1
+    // Extract H1 as document title
     let documentTitle = 'Untitled Document';
-    let contentStartIndex = 0;
-
-    for (let i = 0; i < lines.length; i++) {
-        const trimmed = lines[i].trim();
+    for (let idx = 0; idx < lines.length; idx++) {
+        const trimmed = lines[idx].trim();
         if (trimmed.startsWith('# ')) {
             documentTitle = trimmed.substring(2).trim();
-            contentStartIndex = i + 1;
+            i = idx + 1;
             break;
         }
     }
 
-    let xml = generatePaligoHeader(documentTitle);
-    let imageCounter = 1;
-    let i = contentStartIndex;
+    blocks.push({ type: 'h1', level: 1, title: documentTitle });
 
-    // State tracking
+    // Parse remaining content
+    let imageCounter = 1;
     let inCodeBlock = false;
     let codeBuffer = [];
     let codeLang = '';
@@ -158,8 +176,7 @@ function convertMarkdownToDocBook(markdown) {
                 codeBuffer = [];
             } else {
                 inCodeBlock = false;
-                const langAttr = codeLang ? ` language="${escapeXml(codeLang)}"` : '';
-                xml += `  <programlisting${langAttr}>${escapeXml(codeBuffer.join('\n'))}</programlisting>\n\n`;
+                blocks.push({ type: 'code', content: codeBuffer.join('\n'), language: codeLang });
                 codeBuffer = [];
                 codeLang = '';
             }
@@ -185,7 +202,7 @@ function convertMarkdownToDocBook(markdown) {
                 i++;
                 continue;
             } else {
-                xml += convertTable(tableBuffer);
+                blocks.push({ type: 'table', lines: tableBuffer });
                 tableBuffer = [];
                 inTable = false;
                 continue;
@@ -204,19 +221,18 @@ function convertMarkdownToDocBook(markdown) {
             i++;
             continue;
         } else if (inList && trimmed === '') {
-            // Check if list continues
             if (i + 1 < lines.length && lines[i + 1].match(/^(\s*)([*\-]|\d+\.)\s+/)) {
                 i++;
                 continue;
             } else {
-                xml += convertList(listBuffer);
+                blocks.push({ type: 'list', items: listBuffer });
                 listBuffer = [];
                 inList = false;
                 i++;
                 continue;
             }
         } else if (inList) {
-            xml += convertList(listBuffer);
+            blocks.push({ type: 'list', items: listBuffer });
             listBuffer = [];
             inList = false;
             continue;
@@ -224,16 +240,16 @@ function convertMarkdownToDocBook(markdown) {
 
         // Handle images
         if (trimmed.match(/^!\[.*?\]\(.*?\)$/) || trimmed.match(/^!\[\]\[.*?\]$/)) {
-            xml += `  <para>[Image ${imageCounter++}]</para>\n\n`;
+            blocks.push({ type: 'image', placeholder: `[Image ${imageCounter++}]` });
             i++;
             continue;
         }
 
-        // Handle headings (H2 and below, since H1 is document title)
+        // Handle headings (H2, H3, H4, etc.)
         if (trimmed.startsWith('##')) {
             const level = trimmed.match(/^#+/)[0].length;
             const title = trimmed.substring(level).trim();
-            xml += generateHeading(title, level);
+            blocks.push({ type: 'heading', level: level, title: title });
             i++;
             continue;
         }
@@ -246,8 +262,7 @@ function convertMarkdownToDocBook(markdown) {
 
         // Handle paragraphs
         if (trimmed !== '') {
-            const processed = processInlineFormatting(trimmed);
-            xml += `  <para>${processed}</para>\n\n`;
+            blocks.push({ type: 'para', content: trimmed });
         }
 
         i++;
@@ -255,51 +270,109 @@ function convertMarkdownToDocBook(markdown) {
 
     // Flush remaining buffers
     if (inCodeBlock) {
-        const langAttr = codeLang ? ` language="${escapeXml(codeLang)}"` : '';
-        xml += `  <programlisting${langAttr}>${escapeXml(codeBuffer.join('\n'))}</programlisting>\n\n`;
+        blocks.push({ type: 'code', content: codeBuffer.join('\n'), language: codeLang });
     }
     if (inTable) {
-        xml += convertTable(tableBuffer);
+        blocks.push({ type: 'table', lines: tableBuffer });
     }
     if (inList) {
-        xml += convertList(listBuffer);
+        blocks.push({ type: 'list', items: listBuffer });
     }
 
-    xml += '</section>\n';
+    return blocks;
+}
+
+// Convert blocks to nested sections
+function blocksToXml(blocks) {
+    let xml = '';
+    let currentLevel = 1;
+    const sectionStack = [];
+
+    for (let i = 0; i < blocks.length; i++) {
+        const block = blocks[i];
+
+        if (block.type === 'h1') {
+            // Main document title (already in header)
+            continue;
+        } else if (block.type === 'heading') {
+            // Close sections that are at same or deeper level
+            while (sectionStack.length > 0 && sectionStack[sectionStack.length - 1] >= block.level) {
+                xml += '  '.repeat(sectionStack.length) + '</section>\n';
+                sectionStack.pop();
+            }
+
+            // Open new section
+            const indent = '  '.repeat(sectionStack.length + 1);
+            const xmlId = generateSectionId();
+            const title = escapeXml(block.title);
+            xml += `${indent}<section xml:id="${xmlId}">\n`;
+            xml += `${indent}  <title>${title}</title>\n`;
+            sectionStack.push(block.level);
+        } else if (block.type === 'para') {
+            const indent = '  '.repeat(sectionStack.length + 1);
+            const content = processInlineFormatting(block.content);
+            xml += `${indent}<para>${content}</para>\n\n`;
+        } else if (block.type === 'code') {
+            const indent = '  '.repeat(sectionStack.length + 1);
+            const langAttr = block.language ? ` language="${escapeXml(block.language)}"` : '';
+            xml += `${indent}<programlisting${langAttr}>${escapeXml(block.content)}</programlisting>\n\n`;
+        } else if (block.type === 'list') {
+            const indent = '  '.repeat(sectionStack.length + 1);
+            xml += convertList(block.items, indent);
+        } else if (block.type === 'table') {
+            const indent = '  '.repeat(sectionStack.length + 1);
+            xml += convertTable(block.lines, indent);
+        } else if (block.type === 'image') {
+            const indent = '  '.repeat(sectionStack.length + 1);
+            xml += `${indent}<para>${block.placeholder}</para>\n\n`;
+        }
+    }
+
+    // Close remaining sections
+    while (sectionStack.length > 0) {
+        xml += '  '.repeat(sectionStack.length) + '</section>\n';
+        sectionStack.pop();
+    }
+
     return xml;
 }
 
-// Generate section headings
-function generateHeading(title, level) {
-    const processed = processInlineFormatting(title);
-    // For now, just treat all subheadings as bridgeheads (simplified)
-    return `  <bridgehead renderas="sect${level}">${processed}</bridgehead>\n\n`;
+// Convert Markdown to Paligo DocBook
+function convertMarkdownToDocBook(markdown) {
+    const blocks = parseMarkdownStructure(markdown);
+    const documentTitle = blocks[0].title;
+
+    let xml = generatePaligoHeader(documentTitle);
+    xml += '\n';
+    xml += blocksToXml(blocks);
+    xml += '</section>\n';
+
+    return xml;
 }
 
 // Convert list to DocBook
-function convertList(items) {
+function convertList(items, indent = '  ') {
     if (items.length === 0) return '';
 
     const isOrdered = /^\d+\./.test(items[0].marker);
     const listType = isOrdered ? 'orderedlist' : 'itemizedlist';
     const numAttr = isOrdered ? ' numeration="arabic"' : '';
 
-    let xml = `  <${listType}${numAttr} spacing="compact">\n`;
+    let xml = `${indent}<${listType}${numAttr} spacing="compact">\n`;
 
     for (const item of items) {
         const content = processInlineFormatting(item.content);
-        xml += `    <listitem>\n<para>${content}\n</para>\n    </listitem>\n`;
+        xml += `${indent}  <listitem>\n${indent}    <para>${content}</para>\n${indent}  </listitem>\n`;
     }
 
-    xml += `  </${listType}>\n\n`;
+    xml += `${indent}</${listType}>\n\n`;
     return xml;
 }
 
 // Convert table to Paligo format
-function convertTable(lines) {
+function convertTable(lines, indent = '  ') {
     if (lines.length < 2) return '';
 
-    // Parse table rows
     const rows = lines.map(line => {
         return line.split('|')
             .map(cell => cell.trim())
@@ -309,35 +382,34 @@ function convertTable(lines) {
     if (rows.length < 2) return '';
 
     const headerRow = rows[0];
-    const bodyRows = rows.slice(2); // Skip separator row
-
+    const bodyRows = rows.slice(2);
     const tableId = generateTableId();
 
-    let xml = `  <informaltable xml:id="${tableId}">\n`;
+    let xml = `${indent}<informaltable xml:id="${tableId}">\n`;
 
     // Table header
-    xml += '    <thead>\n      <tr>\n';
+    xml += `${indent}  <thead>\n${indent}    <tr>\n`;
     for (const cell of headerRow) {
         const content = processInlineFormatting(cell);
-        xml += `        <th>\n          <para>${content}</para>\n        </th>\n`;
+        xml += `${indent}      <th>\n${indent}        <para>${content}</para>\n${indent}      </th>\n`;
     }
-    xml += '      </tr>\n    </thead>\n';
+    xml += `${indent}    </tr>\n${indent}  </thead>\n`;
 
     // Table body
     if (bodyRows.length > 0) {
-        xml += '    <tbody>\n';
+        xml += `${indent}  <tbody>\n`;
         for (const row of bodyRows) {
-            xml += '      <tr>\n';
+            xml += `${indent}    <tr>\n`;
             for (const cell of row) {
                 const content = processInlineFormatting(cell);
-                xml += `        <td>\n          <para>${content}</para>\n        </td>\n`;
+                xml += `${indent}      <td>\n${indent}        <para>${content}</para>\n${indent}      </td>\n`;
             }
-            xml += '      </tr>\n';
+            xml += `${indent}    </tr>\n`;
         }
-        xml += '    </tbody>\n';
+        xml += `${indent}  </tbody>\n`;
     }
 
-    xml += '  </informaltable>\n\n';
+    xml += `${indent}</informaltable>\n\n`;
     return xml;
 }
 
@@ -391,6 +463,17 @@ function handleFile(file) {
     reader.onload = (e) => {
         inputMarkdown.value = e.target.result;
         showStatus(`Loaded: ${file.name}`, 'success');
+
+        // Automatically convert to XML
+        try {
+            const xml = convertMarkdownToDocBook(e.target.result);
+            outputXml.value = xml;
+            copyBtn.disabled = false;
+            downloadBtn.disabled = false;
+            showStatus(`Converted: ${file.name} → DocBook XML`, 'success');
+        } catch (error) {
+            showStatus('Conversion error: ' + error.message, 'error');
+        }
     };
     reader.onerror = () => {
         showStatus('Error reading file', 'error');
@@ -438,7 +521,6 @@ copyBtn.addEventListener('click', async () => {
             copyIndicator.classList.remove('show');
         }, 2000);
     } catch (error) {
-        // Fallback for older browsers
         outputXml.select();
         document.execCommand('copy');
         showStatus('Copied to clipboard!', 'success');
@@ -452,7 +534,6 @@ downloadBtn.addEventListener('click', () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
 
-    // Extract title for filename
     const titleMatch = xml.match(/<title>([^<]+)<\/title>/);
     const filename = titleMatch
         ? titleMatch[1].toLowerCase().replace(/\s+/g, '-').replace(/[().']/g, '') + '.xml'

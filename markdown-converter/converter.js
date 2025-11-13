@@ -223,6 +223,10 @@ ${indent}  <title>${cleanTitle}</title>
   }
 
   generateParagraph(text) {
+    // Skip lines that are base64 image data references
+    if (text.match(/^\[.+\]:\s*<data:image/) || text.match(/<data:image\/.+base64,/)) {
+      return ''; // Skip entire base64 image lines
+    }
     const processed = this.processInlineFormatting(text);
     return `  <para>${processed}</para>
 
@@ -232,14 +236,27 @@ ${indent}  <title>${cleanTitle}</title>
   processInlineFormatting(text) {
     let result = text;
 
-    // Handle image references like ![][image1]
-    result = result.replace(/!\[\]\[([^\]]+)\]/g, (match, ref) => {
-      this.imageRefs.set(ref, this.currentImageIndex++);
-      return `§§§IMG§${ref}§§§`;
+    // Skip base64 image data URLs (from Google Docs exports)
+    // These are extremely long data: URLs that bloat the output file
+    if (text.match(/^\[.+\]:\s*<data:image/) || text.match(/<data:image\/[^>]+base64,[^>]+>/)) {
+      return ''; // Ignore base64 image data lines
+    }
+
+    // Handle image references like ![][image1] or ![alt text][image1]
+    result = result.replace(/!\[([^\]]*)\]\[([^\]]+)\]/g, (_, alt, ref) => {
+      const index = this.imageRefs.get(ref) || this.currentImageIndex;
+      if (!this.imageRefs.has(ref)) {
+        this.imageRefs.set(ref, this.currentImageIndex++);
+      }
+      return `[Image ${index}]`;
     });
 
     // Handle links [text](url) - capture before escaping
+    // Skip base64 data:image URLs from Google Docs
     result = result.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, (match, text, url) => {
+      if (url.startsWith('data:image/')) {
+        return ''; // Skip base64 image URLs
+      }
       return `§§§LINK§${url}§${text}§§§`;
     });
 
