@@ -13,16 +13,18 @@ No installation required - runs entirely in your browser!
 ### Features
 
 - 🚀 **Browser-Based**: No server or installation required
+- ⚡ **Auto-Convert**: Automatically converts on file upload - no button click needed!
 - ✅ **Paligo-Compatible**: Generates DocBook 5.0 XML with Paligo-specific namespaces
 - 🖼️ **Image Placeholders**: Automatically replaces images with `[Image 1]`, `[Image 2]`
+- 🧹 **Base64 Filtering**: Removes bloated base64 image data from Google Docs exports
 - 📋 **One-Click Copy**: Copy to clipboard or download the XML
 - 📤 **Drag & Drop**: Upload files or paste content directly
 
 ### Quick Usage
 
 1. **Export from Google Docs** → File → Download → Markdown (.md)
-2. **Visit the web app** → Drag and drop or paste your Markdown
-3. **Click Convert** → Copy or download the DocBook XML
+2. **Visit the web app** → Drag and drop your Markdown file
+3. **Done!** → XML appears instantly - copy or download
 4. **Paste into Paligo** → Manually replace image placeholders
 
 ## 🖥️ Command-Line Tools (Optional)
@@ -50,16 +52,29 @@ node converter.js input.md output.xml
 
 | Markdown Element | DocBook Output |
 |-----------------|----------------|
-| H1 (# Title) | Document `<title>` in `<section>` root |
-| H2-H6 | `<bridgehead>` elements |
-| **Bold** | `<emphasis role="strong">` |
+| First H1 (# Title) | Document `<title>` in `<info>` |
+| Subsequent H1s | Top-level `<section>` elements |
+| H2 | `<section>` (nested under H1) |
+| H3-H6 | `<section>` (nested appropriately) |
+| **Bold** | `<emphasis role="bold">` |
 | *Italic* | `<emphasis>` |
 | `code` | `<code>` |
 | [Links](url) | `<link xlink:href="...">` |
-| Lists | `<orderedlist>` / `<itemizedlist>` |
-| Tables | `<informaltable>` with `<tr>`, `<td>`, `<th>` |
-| Code blocks | `<programlisting>` |
-| Images | `<para>[Image N]</para>` placeholders |
+| Lists (- or *) | `<itemizedlist>` with `<listitem>` |
+| Lists (1. 2. 3.) | `<orderedlist>` with `<listitem>` |
+| Tables | `<table>` with `<tgroup>`, `<thead>`, `<tbody>` |
+| Code blocks (```) | `<programlisting>` |
+| Images | `[Image N]` text placeholders |
+| Base64 image data | Automatically filtered out |
+
+### Heading Logic
+
+The converter intelligently handles H1 headings:
+- **First H1**: Becomes the document title in the `<info>` section
+- **Subsequent H1s**: Create top-level `<section>` elements (e.g., "Tables", "Code Blocks")
+- **H2-H6**: Create nested sections based on hierarchy
+
+This ensures proper DocBook structure while maintaining your document organization.
 
 ## 🚀 Deploying to GitHub Pages
 
