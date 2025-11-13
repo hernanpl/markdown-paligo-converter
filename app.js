@@ -245,8 +245,8 @@ function parseMarkdownStructure(markdown) {
             continue;
         }
 
-        // Handle headings (H2, H3, H4, etc.)
-        if (trimmed.startsWith('##')) {
+        // Handle headings (H1, H2, H3, H4, etc.)
+        if (trimmed.startsWith('#')) {
             const level = trimmed.match(/^#+/)[0].length;
             const title = trimmed.substring(level).trim();
             blocks.push({ type: 'heading', level: level, title: title });
@@ -292,9 +292,17 @@ function blocksToXml(blocks) {
         const block = blocks[i];
 
         if (block.type === 'h1') {
-            // Main document title (already in header)
-            continue;
-        } else if (block.type === 'heading') {
+            // First H1 is the main document title (already in header), skip it
+            if (i === 0) {
+                continue;
+            }
+            // Subsequent H1s should be treated as top-level sections
+            block.level = 1;
+            block.type = 'heading';
+            // Fall through to heading handling below
+        }
+
+        if (block.type === 'heading') {
             // Close sections that are at same or deeper level
             while (sectionStack.length > 0 && sectionStack[sectionStack.length - 1] >= block.level) {
                 xml += '  '.repeat(sectionStack.length) + '</section>\n';

@@ -32,6 +32,7 @@ class MarkdownToDocBookConverter {
   constructor() {
     this.imageRefs = new Map();
     this.currentImageIndex = 1;
+    this.firstH1Processed = false;
   }
 
   // Parse the markdown and convert to DocBook
@@ -203,8 +204,20 @@ class MarkdownToDocBookConverter {
   generateHeading(title, level) {
     const cleanTitle = this.processInlineFormatting(title);
 
-    // H1 is handled as document title, so start sections from H2
-    if (level === 2) {
+    // First H1 is handled as document title, subsequent H1s become sections
+    if (level === 1) {
+      if (this.firstH1Processed) {
+        // Subsequent H1s become top-level sections
+        return `  <section>
+    <title>${cleanTitle}</title>
+
+`;
+      } else {
+        // First H1 is already used as document title, skip it
+        this.firstH1Processed = true;
+        return '';
+      }
+    } else if (level === 2) {
       return `  <section>
     <title>${cleanTitle}</title>
 
@@ -216,10 +229,8 @@ class MarkdownToDocBookConverter {
 ${indent}  <title>${cleanTitle}</title>
 
 `;
-    } else {
-      // level === 1 should not reach here as it's handled as document title
-      return '';
     }
+    return '';
   }
 
   generateParagraph(text) {
