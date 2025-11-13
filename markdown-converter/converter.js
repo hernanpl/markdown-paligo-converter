@@ -356,24 +356,44 @@ ${indent}  <title>${cleanTitle}</title>
 
     // Determine if ordered or unordered
     const isOrdered = /^\d+\./.test(items[0].marker);
-    const listTag = isOrdered ? 'orderedlist' : 'itemizedlist';
 
-    let xml = `  <${listTag}>
+    if (isOrdered) {
+      // Numbered lists become <procedure> with <step> elements
+      let xml = `  <procedure>
 `;
 
-    for (const item of items) {
-      const content = this.processInlineFormatting(item.content);
-      xml += `    <listitem>
+      for (const item of items) {
+        const content = this.processInlineFormatting(item.content);
+        xml += `    <step>
+      <para>${content}</para>
+    </step>
+`;
+      }
+
+      xml += `  </procedure>
+
+`;
+
+      return xml;
+    } else {
+      // Bulleted lists remain <itemizedlist> with <listitem> elements
+      let xml = `  <itemizedlist>
+`;
+
+      for (const item of items) {
+        const content = this.processInlineFormatting(item.content);
+        xml += `    <listitem>
       <para>${content}</para>
     </listitem>
 `;
-    }
+      }
 
-    xml += `  </${listTag}>
+      xml += `  </itemizedlist>
 
 `;
 
-    return xml;
+      return xml;
+    }
   }
 
   generateAdmonition(admonType, title, content) {

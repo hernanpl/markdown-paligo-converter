@@ -423,18 +423,30 @@ function convertList(items, indent = '  ') {
     if (items.length === 0) return '';
 
     const isOrdered = /^\d+\./.test(items[0].marker);
-    const listType = isOrdered ? 'orderedlist' : 'itemizedlist';
-    const numAttr = isOrdered ? ' numeration="arabic"' : '';
 
-    let xml = `${indent}<${listType}${numAttr} spacing="compact">\n`;
+    if (isOrdered) {
+        // Numbered lists become <procedure> with <step> elements
+        let xml = `${indent}<procedure>\n`;
 
-    for (const item of items) {
-        const content = processInlineFormatting(item.content);
-        xml += `${indent}  <listitem>\n${indent}    <para>${content}</para>\n${indent}  </listitem>\n`;
+        for (const item of items) {
+            const content = processInlineFormatting(item.content);
+            xml += `${indent}  <step>\n${indent}    <para>${content}</para>\n${indent}  </step>\n`;
+        }
+
+        xml += `${indent}</procedure>\n\n`;
+        return xml;
+    } else {
+        // Bulleted lists remain <itemizedlist> with <listitem> elements
+        let xml = `${indent}<itemizedlist spacing="compact">\n`;
+
+        for (const item of items) {
+            const content = processInlineFormatting(item.content);
+            xml += `${indent}  <listitem>\n${indent}    <para>${content}</para>\n${indent}  </listitem>\n`;
+        }
+
+        xml += `${indent}</itemizedlist>\n\n`;
+        return xml;
     }
-
-    xml += `${indent}</${listType}>\n\n`;
-    return xml;
 }
 
 // Convert admonition to DocBook format

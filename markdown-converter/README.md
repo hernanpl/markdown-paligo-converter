@@ -62,7 +62,7 @@ node converter.js input.md output.xml
 | `code` | `<code>` |
 | [Links](url) | `<link xlink:href="...">` |
 | Lists (- or *) | `<itemizedlist>` with `<listitem>` |
-| Lists (1. 2. 3.) | `<orderedlist>` with `<listitem>` |
+| Lists (1. 2. 3.) | `<procedure>` with `<step>` |
 | Tables | `<table>` with `<tgroup>`, `<thead>`, `<tbody>` |
 | Code blocks (```) | `<programlisting>` |
 | **Note: Title** | `<note>` with `<title>` and `<para>` |
@@ -78,6 +78,41 @@ The converter intelligently handles H1 headings:
 - **H2-H6**: Create nested sections based on hierarchy
 
 This ensures proper DocBook structure while maintaining your document organization.
+
+### Lists and Procedures
+
+The converter handles lists differently based on their type:
+
+**Bulleted Lists (- or *):**
+```markdown
+- First item
+- Second item
+- Third item
+```
+Converts to `<itemizedlist>` with `<listitem>` elements.
+
+**Numbered Lists (1. 2. 3.):**
+```markdown
+1. First step of the procedure
+2. Second step
+3. Final step
+```
+Converts to `<procedure>` with `<step>` elements:
+```xml
+<procedure>
+  <step>
+    <para>First step of the procedure</para>
+  </step>
+  <step>
+    <para>Second step</para>
+  </step>
+  <step>
+    <para>Final step</para>
+  </step>
+</procedure>
+```
+
+This makes numbered lists automatically formatted as procedures in Paligo, which is the standard for step-by-step instructions.
 
 ### Admonitions (Notes and Warnings)
 
