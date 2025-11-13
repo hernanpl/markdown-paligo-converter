@@ -223,6 +223,10 @@ ${indent}  <title>${cleanTitle}</title>
   }
 
   generateParagraph(text) {
+    // Skip lines that are base64 image data references
+    if (text.match(/^\[.+\]:\s*<data:image/) || text.match(/<data:image\/.+base64,/)) {
+      return ''; // Skip entire base64 image lines
+    }
     const processed = this.processInlineFormatting(text);
     return `  <para>${processed}</para>
 
@@ -234,7 +238,7 @@ ${indent}  <title>${cleanTitle}</title>
 
     // Skip base64 image data URLs (from Google Docs exports)
     // These are extremely long data: URLs that bloat the output file
-    if (text.match(/^\[.+\]:\s*<data:image/)) {
+    if (text.match(/^\[.+\]:\s*<data:image/) || text.match(/<data:image\/[^>]+base64,[^>]+>/)) {
       return ''; // Ignore base64 image data lines
     }
 
