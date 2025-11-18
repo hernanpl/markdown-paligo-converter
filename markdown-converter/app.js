@@ -581,6 +581,26 @@ function handleFile(file) {
     reader.readAsText(file);
 }
 
+// Auto-convert on paste
+inputMarkdown.addEventListener('paste', (e) => {
+    // Use setTimeout to allow the paste to complete before converting
+    setTimeout(() => {
+        const markdown = inputMarkdown.value.trim();
+        if (markdown) {
+            try {
+                const xml = convertMarkdownToDocBook(markdown);
+                outputXml.value = xml;
+                copyBtn.disabled = false;
+                downloadBtn.disabled = false;
+                showStatus('✓ Conversion successful! Ready to copy or download.', 'success');
+            } catch (error) {
+                showStatus(`Conversion error: ${error.message}`, 'error');
+                console.error(error);
+            }
+        }
+    }, 10);
+});
+
 // Convert button
 convertBtn.addEventListener('click', () => {
     const markdown = inputMarkdown.value.trim();

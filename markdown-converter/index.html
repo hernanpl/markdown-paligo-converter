@@ -284,6 +284,87 @@
             margin-bottom: 4px;
         }
 
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .step-number {
+            background: #0066cc;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1em;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-weight: 600;
+            font-size: 1.05em;
+            color: #090B2F;
+        }
+
+        .step-content {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 16px;
+            border: 1px solid #dee2e6;
+        }
+
+        .step-content p {
+            margin: 0 0 12px 0;
+            color: #495057;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .step-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .method-label {
+            font-weight: 600;
+            color: #090B2F;
+        }
+
+        .btn-icon-clear {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: white;
+            border: 1px solid #dee2e6;
+            color: #6c757d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            transition: all 0.2s ease;
+            padding: 0;
+            min-width: 36px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon-clear:hover {
+            background: #f8f9fa;
+            color: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
         footer {
             text-align: center;
             padding: 32px 20px;
@@ -320,7 +401,22 @@
             <!-- Input Panel -->
             <div class="panel">
                 <h2>Input</h2>
-                <p class="panel-description">Upload or paste your Markdown content from Google Docs</p>
+
+                <!-- Step 1 -->
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Get Markdown from Google Docs</div>
+                </div>
+                <div class="step-content">
+                    <p><span class="method-label">File method:</span> Click <strong>File → Download → Markdown (.md)</strong>, then drag and drop the file below</p>
+                    <p><span class="method-label">Copy method:</span> Select your content, right-click, choose <strong>Copy as Markdown</strong>, then paste below</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Add Markdown</div>
+                </div>
 
                 <div class="upload-area" id="uploadArea">
                     <div class="upload-icon">📄</div>
@@ -329,28 +425,33 @@
                     <input type="file" id="fileInput" class="file-input" accept=".md,.markdown,.txt">
                 </div>
 
-                <textarea id="inputMarkdown" placeholder="Or paste your Markdown content here..."></textarea>
-
-                <div class="button-group">
-                    <button class="btn-primary" id="convertBtn">
-                        <span>Convert to DocBook</span>
-                    </button>
-                    <button class="btn-secondary" id="clearBtn">
-                        <span>Clear</span>
+                <div style="position: relative;">
+                    <textarea id="inputMarkdown" placeholder="Or paste your Markdown content here..."></textarea>
+                    <button class="btn-icon-clear" id="clearBtn" title="Clear input">
+                        <span>🗑️</span>
                     </button>
                 </div>
+
+                <!-- Step 3 -->
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Convert to Paligo-Ready DocBook 5.0 XML</div>
+                </div>
+
+                <button class="btn-primary btn-full" id="convertBtn">
+                    <span>Convert</span>
+                </button>
             </div>
 
             <!-- Output Panel -->
             <div class="panel">
                 <h2>Output</h2>
-                <p class="panel-description">DocBook XML ready to paste into Paligo</p>
 
                 <div class="status-message" id="statusMessage"></div>
 
                 <div class="output-area">
                     <div class="copy-indicator" id="copyIndicator">✓ Copied!</div>
-                    <textarea id="outputXml" placeholder="Converted DocBook XML will appear here..." readonly></textarea>
+                    <textarea id="outputXml" placeholder="Converted document ready to paste into Paligo will appear here..." readonly></textarea>
                 </div>
 
                 <div class="button-group">
