@@ -641,9 +641,21 @@ copyBtn.addEventListener('click', async () => {
             copyIndicator.classList.remove('show');
         }, 2000);
     } catch (error) {
-        outputXml.select();
-        document.execCommand('copy');
-        showStatus('Copied to clipboard!', 'success');
+        // Fallback for browsers without clipboard API or when not in secure context
+        try {
+            outputXml.select();
+            const successful = document.execCommand('copy');
+            if (successful) {
+                copyIndicator.classList.add('show');
+                setTimeout(() => {
+                    copyIndicator.classList.remove('show');
+                }, 2000);
+            } else {
+                showStatus('Please manually select and copy the text', 'error');
+            }
+        } catch (fallbackError) {
+            showStatus('Copy failed. Please manually select and copy the text', 'error');
+        }
     }
 });
 
