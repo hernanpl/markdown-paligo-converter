@@ -518,7 +518,6 @@ const uploadArea = document.getElementById('uploadArea');
 const fileInput = document.getElementById('fileInput');
 const inputMarkdown = document.getElementById('inputMarkdown');
 const outputXml = document.getElementById('outputXml');
-const convertBtn = document.getElementById('convertBtn');
 const clearBtn = document.getElementById('clearBtn');
 const copyBtn = document.getElementById('copyBtn');
 const downloadBtn = document.getElementById('downloadBtn');
@@ -599,27 +598,6 @@ inputMarkdown.addEventListener('paste', (e) => {
             }
         }
     }, 10);
-});
-
-// Convert button
-convertBtn.addEventListener('click', () => {
-    const markdown = inputMarkdown.value.trim();
-
-    if (!markdown) {
-        showStatus('Please provide Markdown content to convert', 'error');
-        return;
-    }
-
-    try {
-        const xml = convertMarkdownToDocBook(markdown);
-        outputXml.value = xml;
-        copyBtn.disabled = false;
-        downloadBtn.disabled = false;
-        showStatus('✓ Conversion successful! Ready to copy or download.', 'success');
-    } catch (error) {
-        showStatus(`Conversion error: ${error.message}`, 'error');
-        console.error(error);
-    }
 });
 
 // Clear button
