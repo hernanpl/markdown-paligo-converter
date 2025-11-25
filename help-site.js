@@ -251,6 +251,9 @@ $(document).ready(function () {
       case 'SAGE Landing Page':
         subtext = 'Sonatype disconnected solutions.';
         break;
+      case 'Sonatype Guide':
+        subtext = 'AI-powered intelligence built on Sonatype’s trusted data for confident component selection.';
+        break;
     }
 
     if (subtext) {
