@@ -224,7 +224,7 @@ $(document).ready(function () {
 
     // Define subtext based on title
     switch (title) {
-      case 'Sonatype Product Overview':
+      case 'Sonatype Platform Overview':
         subtext = 'Important announcements, sunsetting information, and solution overview.';
         break;
       case 'Sonatype IQ Server':
