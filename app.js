@@ -518,7 +518,6 @@ const uploadArea = document.getElementById('uploadArea');
 const fileInput = document.getElementById('fileInput');
 const inputMarkdown = document.getElementById('inputMarkdown');
 const outputXml = document.getElementById('outputXml');
-const convertBtn = document.getElementById('convertBtn');
 const clearBtn = document.getElementById('clearBtn');
 const copyBtn = document.getElementById('copyBtn');
 const downloadBtn = document.getElementById('downloadBtn');
@@ -601,27 +600,6 @@ inputMarkdown.addEventListener('paste', (e) => {
     }, 10);
 });
 
-// Convert button
-convertBtn.addEventListener('click', () => {
-    const markdown = inputMarkdown.value.trim();
-
-    if (!markdown) {
-        showStatus('Please provide Markdown content to convert', 'error');
-        return;
-    }
-
-    try {
-        const xml = convertMarkdownToDocBook(markdown);
-        outputXml.value = xml;
-        copyBtn.disabled = false;
-        downloadBtn.disabled = false;
-        showStatus('✓ Conversion successful! Ready to copy or download.', 'success');
-    } catch (error) {
-        showStatus(`Conversion error: ${error.message}`, 'error');
-        console.error(error);
-    }
-});
-
 // Clear button
 clearBtn.addEventListener('click', () => {
     inputMarkdown.value = '';
@@ -641,9 +619,21 @@ copyBtn.addEventListener('click', async () => {
             copyIndicator.classList.remove('show');
         }, 2000);
     } catch (error) {
-        outputXml.select();
-        document.execCommand('copy');
-        showStatus('Copied to clipboard!', 'success');
+        // Fallback for browsers without clipboard API or when not in secure context
+        try {
+            outputXml.select();
+            const successful = document.execCommand('copy');
+            if (successful) {
+                copyIndicator.classList.add('show');
+                setTimeout(() => {
+                    copyIndicator.classList.remove('show');
+                }, 2000);
+            } else {
+                showStatus('Please manually select and copy the text', 'error');
+            }
+        } catch (fallbackError) {
+            showStatus('Copy failed. Please manually select and copy the text', 'error');
+        }
     }
 });
 

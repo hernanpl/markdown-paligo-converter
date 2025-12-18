@@ -400,22 +400,23 @@
         <div class="main-content">
             <!-- Input Panel -->
             <div class="panel">
-                <h2>Input</h2>
+                <h2>Input: Markdown</h2>
 
                 <!-- Step 1 -->
                 <div class="step-header">
                     <div class="step-number">1</div>
-                    <div class="step-title">Get Markdown from Google Docs</div>
+                    <div class="step-title">Get from Google Docs</div>
                 </div>
                 <div class="step-content">
-                    <p><span class="method-label">File method:</span> Click <strong>File → Download → Markdown (.md)</strong>, then drag and drop the file below</p>
-                    <p><span class="method-label">Copy method:</span> Select your content, right-click, choose <strong>Copy as Markdown</strong>, then paste below</p>
+                    <p><span class="method-label">File method:</span> Click <strong>File → Download → Markdown (.md)</strong>, then drag and drop the file below.</p>
+                    <p><span class="method-label">Copy method:</span> Select your content, right-click, choose <strong>Copy as Markdown</strong>, then paste below.</p>
+                    <p style="margin-top: 12px; margin-bottom: 0;">Need a sample Google Doc? <a href="https://docs.google.com/document/d/1Rb2zQjQOgWlrq8EcYXdqxtiT0rQYrTkO-4QUzR2Cq9A/edit?usp=sharing" target="_blank" style="color: #0066cc; text-decoration: none; font-weight: 600;">Try this one</a></p>
                 </div>
 
                 <!-- Step 2 -->
                 <div class="step-header">
                     <div class="step-number">2</div>
-                    <div class="step-title">Add Markdown</div>
+                    <div class="step-title">Add here to convert</div>
                 </div>
 
                 <div class="upload-area" id="uploadArea">
@@ -431,21 +432,11 @@
                         <span>🗑️</span>
                     </button>
                 </div>
-
-                <!-- Step 3 -->
-                <div class="step-header">
-                    <div class="step-number">3</div>
-                    <div class="step-title">Convert to Paligo-Ready DocBook 5.0 XML</div>
-                </div>
-
-                <button class="btn-primary btn-full" id="convertBtn">
-                    <span>Convert</span>
-                </button>
             </div>
 
             <!-- Output Panel -->
             <div class="panel">
-                <h2>Output</h2>
+                <h2>Output: Paligo-ready DocBook 5.0 XML</h2>
 
                 <div class="status-message" id="statusMessage"></div>
 
@@ -455,7 +446,7 @@
                 </div>
 
                 <div class="button-group">
-                    <button class="btn-success" id="copyBtn" disabled>
+                    <button class="btn-primary" id="copyBtn" disabled>
                         <span>Copy XML</span>
                     </button>
                     <button class="btn-secondary" id="downloadBtn" disabled>
